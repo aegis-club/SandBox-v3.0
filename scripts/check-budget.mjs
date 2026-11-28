@@ -11,7 +11,7 @@ const BUDGETS = [
   { label: "Largest single JavaScript file", match: /\.js$/, maxKb: 120, single: true },
   { label: "Venue map data", match: /venue-map.*\.js$/, maxKb: 60 },
 ];
-const REQUIRED = ["index.html", "logo-lab.html", "favicon.svg", "og.png"];
+const REQUIRED = ["index.html", "logo-lab.html", "favicon.svg", "og.png", "hive/privacy.html"];
 
 const files = [];
 (function walk(dir) {
