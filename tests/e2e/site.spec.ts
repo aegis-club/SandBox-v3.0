@@ -154,6 +154,13 @@ test.describe("other pages and files", () => {
     expect(errors).toEqual([]);
   });
 
+  test("serves the Hive privacy policy that Google sign-in links to", async ({ page }) => {
+    const res = await page.goto("/hive/privacy.html");
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hive privacy policy");
+    await expect(page.getByText("Limited Use requirements")).toBeVisible();
+  });
+
   test("serves the favicon and the share image", async ({ request }) => {
     for (const path of ["/favicon.svg", "/og.png"]) {
       const res = await request.get(path);
