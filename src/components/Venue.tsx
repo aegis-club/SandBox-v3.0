@@ -1,4 +1,4 @@
-import { DIRECTIONS } from "../data";
+import { ADDRESS, DIRECTIONS } from "../data";
 import { Arrow } from "./Hero";
 import { Title } from "./Reveal";
 import { VenueMap } from "./VenueMap";
@@ -12,7 +12,11 @@ export function Venue() {
             Your destination.
           </Title>
           <p className="venue__name">Dayananda Sagar College of Engineering</p>
-          <p className="lead">Kumaraswamy Layout, Bengaluru, Karnataka</p>
+          <address className="lead venue__addr">
+            {ADDRESS.map((l) => (
+              <span key={l}>{l}</span>
+            ))}
+          </address>
           <a className="btn btn--ink" href={DIRECTIONS} target="_blank" rel="noreferrer">
             <span>Get directions</span>
             <Arrow />

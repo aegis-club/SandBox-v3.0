@@ -61,14 +61,14 @@ export function LiveOps() {
       <div className="wrap">
         <div className="live__bar">
           <p className="lead">
-            {stage === "before" && "The clock to hour zero. During the event this section becomes the live board."}
+            {stage === "before" && "The clock starts when the dates are announced. During the event this section becomes the live board."}
             {stage === "live" && "The sandbox is sealed. This board follows the event hour by hour."}
             {stage === "after" && "The sandbox is closed. Results are decrypted at the closing ceremony."}
           </p>
           {EVENT.sample && (
             <div className="preview">
               <p className="preview__note">
-                <b>Sample schedule.</b> Preview each stage of the board.
+                <b>Preview.</b> See each stage of the board with a sample schedule.
               </p>
               <div className="preview__seg" role="group" aria-label="Preview the live board">
                 {MODES.map((x) => (
@@ -90,7 +90,7 @@ export function LiveOps() {
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            {stage === "before" && <Before now={now} />}
+            {stage === "before" && <Before now={now} tba={EVENT.sample && mode === "real"} />}
             {stage === "live" && <Live now={now} />}
             {stage === "after" && <After />}
           </motion.div>
@@ -100,18 +100,20 @@ export function LiveOps() {
   );
 }
 
-function Before({ now }: { now: number }) {
+/* Until the real date exists, today's board shows dashes, not a countdown to
+   a sample date. The preview buttons still show the sample countdown. */
+function Before({ now, tba }: { now: number; tba: boolean }) {
   const s = Math.max(0, Math.floor((START - now) / 1000));
   const parts = [
-    { k: "Days", v: pad(s / 86400, s >= 8_640_000 ? 3 : 2) },
-    { k: "Hours", v: pad((s % 86400) / 3600) },
-    { k: "Minutes", v: pad((s % 3600) / 60) },
-    { k: "Seconds", v: pad(s % 60) },
+    { k: "Days", v: tba ? "--" : pad(s / 86400, s >= 8_640_000 ? 3 : 2) },
+    { k: "Hours", v: tba ? "--" : pad((s % 86400) / 3600) },
+    { k: "Minutes", v: tba ? "--" : pad((s % 3600) / 60) },
+    { k: "Seconds", v: tba ? "--" : pad(s % 60) },
   ];
   return (
     <div className="count">
       <p className="sr" aria-live="off">
-        {parts.map((p) => `${p.v} ${p.k}`).join(", ")} to hour zero.
+        {tba ? "The date of hour zero is to be announced." : `${parts.map((p) => `${p.v} ${p.k}`).join(", ")} to hour zero.`}
       </p>
       <ol className="count__grid">
         {parts.map((p) => (
@@ -122,7 +124,7 @@ function Before({ now }: { now: number }) {
         ))}
       </ol>
       <p className="count__when">
-        Hour zero · {when} IST{EVENT.sample ? " · sample date" : ""}
+        {tba ? "Hour zero · to be announced" : `Hour zero · ${when} IST${EVENT.sample ? " · sample date" : ""}`}
       </p>
     </div>
   );

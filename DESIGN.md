@@ -642,21 +642,22 @@ The full list is in the repository README; Claude fetches more files on request.
 
 | # | Section | Shipped name | Surface | Signature motion | Inspo |
 |---|---|---|---|---|---|
-| 0 | Header | Nav + "Request entry" | Yellow | Wipe (phone menu) | — |
-| 1 | Hero | SANDBOX strips + "24 hours to break things" | Yellow grid | Carve, shear, breach | INSPO-01 |
+| 0 | Header | Nav + "Opening soon" | Yellow | Wipe (phone menu) | — |
+| 1 | Hero | Two SANDBOX strips (original size) + "24 hours to break things" + facts panel | Yellow grid | Carve, shear, breach | INSPO-01 |
 | 2 | Experience | The loop + three pillars | Ink | Stretch, rule-draw | — |
-| 3 | Tape | Two phrase strips | Yellow grid | Shear | INSPO-01 |
-| 4 | Territories | "Choose your territory." | Paper | Wipe, sliding ink fill | — |
-| 5 | Journey | "The journey." in a strip | Yellow grid | Wipe, rule-draw | INSPO-01 |
-| 6 | Rules | "Rules of the playground." | Ink | Wipe, rule-draw | — |
-| 7 | Venue | "Your destination." | Paper | Wipe, rule-draw (plot) | — |
-| 8 | FAQ | "Know before you enter." | Paper | Wipe | — |
-| 9 | Sponsors | "The alliance." in a strip | Ink | Wipe, rule-draw | INSPO-01 |
-| 10 | Register | "Request entry." in a strip | Yellow grid | Wipe | INSPO-01 |
-| 11 | Close | "Enter the playground. Break the limits." + two strips | Ink | Wipe, carve, shear | INSPO-01 |
+| 3 | Territories | "Choose your territory." | Paper | Wipe, sliding ink fill | — |
+| 4 | Journey | "The journey." in a strip | Yellow grid | Wipe, rule-draw | INSPO-01 |
+| — | Live ops | "Live ops." in a strip; on the page only during and after the event, or with `?preview` | Paper | Roll | — |
+| 5 | Venue | "Your destination." + landscape poster map | Paper | Wipe, scan reveal | — |
+| 6 | Archive | "Two editions in." | Yellow grid | Wipe, film | — |
+| 7 | Sponsors | "The alliance." in a strip, five ways to partner, contact panel | Ink | Wipe, rule-draw | INSPO-01 |
+| 8 | FAQ | "Know before you enter." with house rules | Paper | Wipe | — |
+| 9 | Register | "Registrations open soon." | Yellow grid | Wipe, blink | — |
+| 10 | Footer | Contact, credit, full-bleed wordmark | Ink | Carve | INSPO-01 |
 
-The build has no stats band and no console panel.
-Two phrase strips replace the hazard tape.
+The SANDBOX wordmark appears in three places: the header lockup, the hero strips, and the footer. Strip titles are kept to Journey, Sponsors and Live ops.
+The Rules band was removed; the rules live in the FAQ. The tape sits between the loop and Territories.
+
 
 | Date | Decision | Reason |
 |---|---|---|
@@ -669,6 +670,24 @@ Two phrase strips replace the hazard tape.
 | 2026-11-26 | Plain CSS and Motion replace Tailwind and GSAP | The build needed neither library |
 | 2026-11-26 | The venue map uses maptoposter's warm_beige palette | User choice |
 | 2026-11-26 | SBv3 is the logo, paired with the carved wordmark in the header | User choice from the logo lab |
+| 2026-11-30 | v3 takes no content from the v2 site; v2 is a reference only | User direction |
+| 2026-11-30 | FAQ answers sit in three groups (The event, Registration and teams, On the floor); unannounced answers carry a TBA flag | Scanability; one answer open at a time |
+| 2026-11-30 | The header marks the section in view (`aria-current="location"`) with the nav underline | Wayfinding on a long single page |
+| 2026-11-30 | The footer carries the organisers' email, Instagram, LinkedIn, venue address and organiser; Discord is left out until a v3 invite exists | User approval; the known invite opens the v2 server |
+| 2026-11-30 | Sponsors end with a "Become a sponsor" mail action; Register adds follow links for the opening announcement | Real actions instead of "announced soon" |
+| 2026-11-30 | The palette picker only appears with a `?palette=` link | Visitors always see the signal palette |
+| 2026-11-30 | The type and spacing scale drops about a third at desktop: display 6rem to 3.75rem, strip titles 8.5rem to 5.5rem, loop words 9.25rem to 6rem, band padding 9rem to 6rem, body 17px to 16px | User found the site too large and heavy; every section now fits one 1366x768 screen |
+| 2026-11-30 | The footer is one quiet display: a sign-off line, the contact email, icon-only Instagram and LinkedIn (official glyphs, one colour), a credit line, and the full-bleed wordmark trimmed by the page edge. No link columns, no register button. Footer rules are 1.5px, the one place lighter than 2px | User direction, following the minimal footers of current hackathons (TreeHacks, LA Hacks, Hack Canada) |
+| 2026-11-30 | The site speaks as "opening soon": the header and hero actions read "Opening soon" and "Registrations open soon"; Register becomes "Opening soon." with one status line, one sentence, and the social icons; each wordmark letter seals shut in turn while the section is in view | Registration is not open; the user wanted that and nothing else |
+| 2026-11-30 | Sponsors drop the Title/Platinum/Gold/Community tiers for five ways to partner and one contact panel ("Write to us", "Copy email") | Research: LA Hacks, Cal Hacks and MLH pitch without tiers and with one low-effort contact |
+| 2026-11-30 | The FAQ is a single list adapted from the v2.0 FAQ | User direction |
+| 2026-11-30 | The live board shows dashes and "Hour zero · to be announced" until the real date is set; the preview buttons keep the sample schedule | No countdown to a sample date |
+| 2026-11-30 | The venue map crops to 16:11 on desktop and 4:3 on phones, with the caption on one line | The square map made the section too tall |
+| 2026-11-30 | Footer credit reads "Made with [pixel heart] by Aegis" | User direction |
+| 2026-11-30 | Restructure: the wordmark is cut to the header, hero and footer; the tape and Rules band are removed; Live ops leaves the page until the event; the order runs what, territories, journey, venue, archive, sponsors, FAQ, register; the footer keeps only contact and credit | User found SANDBOX repeated and the flow unclear |
+| 2026-11-30 | The hero carries one SANDBOX wordmark in one ink strip (end caps V3.0) instead of four rows of six, and adds a facts panel: duration, where, territories, teams, fee, registration status. The breach grows from the wordmark's O; the pinned scroll is 150svh on phones and 170svh on desktop | User asked to improve the hero against earlier iterations: the legacy draft's single title and facts console, and v2's status-first hero |
+| 2026-11-30 | The single-strip hero is reverted. The original four-strip hero returns with light changes: the action reads "Registrations open soon", a row of fact chips (24 hours, In person, Teams of 2–4, No fee, Dates soon) replaces the dates note, and the pinned scroll is shorter (170svh phones, 200svh desktop). Six alternatives stay in `hero-lab.html` | User preferred the original hero after seeing six researched studies |
+| 2026-12-01 | The hero keeps two of the four strips (V3.0 and 24H) at their original height, merged with the minimal study's layout: headline, lead and actions on the left, the six-fact panel on the right. The breach grows from row two. The two phrase strips (tape) return between the loop and Territories; "24h live ops" reads "24 hours non-stop" while Live ops is off the page | User direction |
 
 ## 14. Open Questions
 
@@ -676,4 +695,4 @@ Two phrase strips replace the hazard tape.
 2. Does the user want a 3D hero scene? The build has none.
 3. Which other brands from the repository should Claude add to section 11?
 4. Does the site need a loading screen that uses the wordmark carve?
-5. Should the header button and the menu button grow to 44px on phones? Both are 36px tall today.
+5. Resolved: the header button and the menu button are 44px (2.75rem) tall.

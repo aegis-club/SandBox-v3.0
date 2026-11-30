@@ -14,26 +14,31 @@ const PALETTES = [
   { id: "cocoa", name: "Mustard & Cocoa", sw: ["#e8a93a", "#2b1a12", "#e0663f"] },
 ];
 
+/* Visitors always get the signal palette and never see the picker. The team
+   opens it with any ?palette= link, for example ?palette=signal. */
+const requested = () => new URLSearchParams(window.location.search).has("palette");
+
 function initial() {
   const q = new URLSearchParams(window.location.search).get("palette");
-  if (q && PALETTES.some((p) => p.id === q)) return q;
-  const saved = window.localStorage.getItem("sbx-palette");
-  return saved && PALETTES.some((p) => p.id === saved) ? saved : "signal";
+  return q && PALETTES.some((p) => p.id === q) ? q : "signal";
 }
 
 export function PalettePick() {
+  const [on] = useState(requested);
   const [id, setId] = useState(initial);
   const current = PALETTES.find((p) => p.id === id) ?? PALETTES[0];
 
   useEffect(() => {
     document.documentElement.dataset.palette = id;
-    window.localStorage.setItem("sbx-palette", id);
+    if (!on) return;
     const url = new URL(window.location.href);
     url.searchParams.set("palette", id);
     window.history.replaceState(null, "", url);
     const field = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", field || "#ffd400");
-  }, [id]);
+  }, [id, on]);
+
+  if (!on) return null;
 
   return (
     <div className="palette-pick" role="group" aria-label="Preview a colour palette">

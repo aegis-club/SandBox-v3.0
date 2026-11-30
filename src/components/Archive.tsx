@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { EDITIONS } from "../data";
-import { StripTitle } from "./Strip";
+import { Title } from "./Reveal";
 
 const WIDE = "(min-width: 60rem) and (hover: hover)";
 
@@ -61,12 +61,10 @@ function Film({ frames, edition, dir }: { frames: string[]; edition: string; dir
 export function Archive() {
   return (
     <section className="band band--yellow grid-field archive" id="archive" aria-labelledby="archive-title">
-      <StripTitle id="archive-title" tone="ink" cap="V1–V2">
-        The archive.
-      </StripTitle>
       <div className="wrap">
-        <div className="head head--lead">
-          <p className="lead">Two editions came before this one. Every photo and figure here is a placeholder until the real ones arrive.</p>
+        <div className="head">
+          <Title id="archive-title">Two editions in.</Title>
+          <p className="lead">SandBox has run twice at DSCE. Photos, and the first edition's figures, are placeholders until the real ones arrive.</p>
         </div>
       </div>
       {EDITIONS.map((e, i) => (
@@ -87,7 +85,7 @@ export function Archive() {
                   </div>
                 ))}
               </dl>
-              <p className="edition-row__sample">Sample figures</p>
+              {!e.real && <p className="edition-row__sample">Sample figures</p>}
             </div>
           </div>
           <Film frames={e.frames} edition={e.name} dir={i % 2 ? -1 : 1} />

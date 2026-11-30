@@ -24,7 +24,7 @@ const files = [];
 
 let failed = false;
 for (const r of REQUIRED) {
-  if (!files.some((f) => f.endsWith(r))) {
+  if (!files.some((f) => f.replaceAll("\\", "/").endsWith(r))) {
     console.error(`MISSING  ${r} is not in ${DIST}/`);
     failed = true;
   }

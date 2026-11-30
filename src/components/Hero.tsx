@@ -3,11 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import { Strip } from "./Strip";
 
 const ROWS: { tone: "ink" | "paper"; cap: string; shift: number }[] = [
-  { tone: "paper", cap: "V3.0", shift: -26 },
-  { tone: "ink", cap: "24H", shift: 34 },
-  { tone: "paper", cap: "2027", shift: -42 },
-  { tone: "ink", cap: "DSCE", shift: 22 },
-  { tone: "paper", cap: "V3.0", shift: -34 },
+  { tone: "paper", cap: "V3.0", shift: -30 },
+  { tone: "ink", cap: "24H", shift: 36 },
+];
+
+/* The hero facts. Each one matches the FAQ. */
+const FACTS: { k: string; v: string; live?: boolean }[] = [
+  { k: "Duration", v: "24 hours, non-stop" },
+  { k: "Where", v: "In person, DSCE Bengaluru" },
+  { k: "Territories", v: "Eight security zones" },
+  { k: "Teams", v: "Two to four" },
+  { k: "Fee", v: "None" },
+  { k: "Registration", v: "Opens soon", live: true },
 ];
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -30,15 +37,12 @@ export function Hero() {
   /* Rows start registered on one word. Scroll shears them in opposite directions. */
   const x0 = useTransform(p, [0, 1], ["0vw", `${ROWS[0].shift}vw`]);
   const x1 = useTransform(p, [0, 1], ["0vw", `${ROWS[1].shift}vw`]);
-  const x2 = useTransform(p, [0, 1], ["0vw", `${ROWS[2].shift}vw`]);
-  const x3 = useTransform(p, [0, 1], ["0vw", `${ROWS[3].shift}vw`]);
-  const x4 = useTransform(p, [0, 1], ["0vw", `${ROWS[4].shift}vw`]);
-  const xs = [x0, x1, x2, x3, x4];
+  const xs = [x0, x1];
 
   const copyOpacity = useTransform(p, [0, 0.2], [1, 0]);
   const copyY = useTransform(p, [0, 0.3], [0, -40]);
 
-  /* The breach. One letter box in the third row seals shut, then grows until
+  /* The breach. One letter box in the second row seals shut, then grows until
      it fills the screen. The clip starts at that letter's rectangle. */
   const clip = useMotionValue("inset(50% 50% 50% 50%)");
   const visibility = useMotionValue<"hidden" | "visible">("hidden");
@@ -48,15 +52,15 @@ export function Hero() {
 
   const measured = useRef(false);
 
-  /* Find the O nearest the screen centre in row three and record its rectangle
+  /* Find the O nearest the screen centre in row two and record its rectangle
      as it stands when the breach starts. Past that point the row has sheared,
      so the live position is corrected back to the start position. */
   const measure = (v: number) => {
     const root = pin.current;
-    const row = root?.querySelectorAll(".strip")[2];
+    const row = root?.querySelectorAll(".strip")[1];
     if (!root || !row) return;
     const vw = window.innerWidth;
-    const fix = v > START ? (-ROWS[2].shift / 100) * vw * (v - START) : 0;
+    const fix = v > START ? (-ROWS[1].shift / 100) * vw * (v - START) : 0;
     let best: Element | null = null;
     let rect: DOMRect | null = null;
     let dist = Infinity;
@@ -129,25 +133,35 @@ export function Hero() {
             ))}
           </div>
           <motion.div className="hero__copy" style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}>
-            <p className="hero__h">
-              24 hours to break things and <span>build them back safer.</span>
-            </p>
-            <div className="hero__side">
+            <div className="hero__main">
+              <p className="hero__h">
+                24 hours to break things and <span>build them back safer.</span>
+              </p>
               <p className="lead">
-                A cybersecurity hackathon by Aegis, back for its third edition. Eight security territories, one
-                campus, one night at Dayananda Sagar College of Engineering, Bengaluru.
+                A cybersecurity hackathon by Aegis, back for its third edition. Eight security territories, one campus,
+                one night at Dayananda Sagar College of Engineering, Bengaluru.
               </p>
               <div className="hero__cta">
                 <a className="btn btn--ink" href="#register">
-                  <span>Request entry</span>
+                  <span>Registrations open soon</span>
                   <Arrow />
                 </a>
                 <a className="btn btn--line" href="#territories">
                   Explore territories
                 </a>
               </div>
-              <p className="note">Dates for 2027 are announced with registration.</p>
             </div>
+            <dl className="facts">
+              {FACTS.map((f) => (
+                <div key={f.k}>
+                  <dt>{f.k}</dt>
+                  <dd>
+                    {f.live && <i aria-hidden="true" />}
+                    {f.v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
           <p className="edition" aria-hidden="true">
             <RegMark />

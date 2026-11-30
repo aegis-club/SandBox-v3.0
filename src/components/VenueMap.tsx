@@ -2,7 +2,6 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion } from "mo
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { GMAP_EMBED, GMAP_LINK } from "../data";
 import { StripShell } from "./Strip";
-import { Wordmark } from "./Wordmark";
 
 type MapData = {
   size: number;
@@ -24,7 +23,6 @@ export function VenueMap() {
   const seen = useInView(ref, { once: true, amount: 0.35 });
   const [data, setData] = useState<MapData | null>(null);
   const r = useMotionValue(reduce ? 760 : 0);
-  const [open, setOpen] = useState(!!reduce);
   const [view, setView] = useState<"poster" | "google">("poster");
 
   useEffect(() => {
@@ -36,11 +34,7 @@ export function VenueMap() {
   useEffect(() => {
     if (!seen || !data || reduce) return;
     const c = animate(r, 760, { duration: 2.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 });
-    const t = window.setTimeout(() => setOpen(true), 900);
-    return () => {
-      c.stop();
-      window.clearTimeout(t);
-    };
+    return () => c.stop();
   }, [seen, data, reduce, r]);
 
   const S = data?.size ?? 1000;
@@ -69,7 +63,7 @@ export function VenueMap() {
             allowFullScreen
           />
         )}
-        <svg viewBox={`0 0 ${S} ${S}`} role="img" aria-label="Street map of the area around Dayananda Sagar College of Engineering, Bengaluru">
+        <svg viewBox={`0 0 ${S} ${S}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Street map of the area around Dayananda Sagar College of Engineering, Bengaluru">
           <defs>
             <mask id="vmap-reveal">
               <rect width={S} height={S} fill="black" />
@@ -113,8 +107,8 @@ export function VenueMap() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
           style={{ "--strip-h": "var(--band-h)" } as CSSProperties}
         >
-          <StripShell tone="yellow" cap="DSCE" sealed={!open} decorative>
-            <Wordmark delay={0} />
+          <StripShell tone="yellow" cap="V3.0" decorative>
+            <span className="vmap__here">DSCE</span>
           </StripShell>
           <span className="vmap__stem" aria-hidden="true" />
           <span className="sr">Open DSCE, Bengaluru in Google Maps (opens in a new tab)</span>

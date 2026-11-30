@@ -6,22 +6,26 @@ import { EASE, Title } from "./Reveal";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="band band--paper band--flush" id="faq" aria-labelledby="faq-title">
+    <section className="band band--paper" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq">
-        <Title id="faq-title">Know before you enter.</Title>
+        <div className="faq__side">
+          <Title id="faq-title">Know before you enter.</Title>
+          <p className="note faq__tba">Still unsure? Write to the organisers at the bottom of the page.</p>
+        </div>
         <ul className="faq__list">
           {FAQ.map((f, i) => {
             const on = open === i;
             return (
               <li key={f.q} className={on ? "is-on" : undefined}>
                 <h3>
-                  <button
-                    type="button"
-                    aria-expanded={on}
-                    aria-controls={`faq-${i}`}
-                    onClick={() => setOpen(on ? null : i)}
-                  >
+                  <button type="button" aria-expanded={on} aria-controls={`faq-${i}`} onClick={() => setOpen(on ? null : i)}>
                     <span>{f.q}</span>
+                    {f.a === null && (
+                      <>
+                        <em className="faq__flag" aria-hidden="true">TBA</em>
+                        <span className="sr"> (to be announced)</span>
+                      </>
+                    )}
                     <i aria-hidden="true" />
                   </button>
                 </h3>

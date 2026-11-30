@@ -3,11 +3,10 @@ export const TBA = "To be announced";
 export const NAV = [
   { href: "#territories", label: "Territories" },
   { href: "#journey", label: "Journey" },
-  { href: "#live", label: "Live" },
-  { href: "#archive", label: "Archive" },
   { href: "#venue", label: "Venue" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#archive", label: "Archive" },
   { href: "#sponsors", label: "Sponsors" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export const LOOP = [
@@ -18,7 +17,7 @@ export const LOOP = [
 ];
 
 export const PILLARS = [
-  { name: "Collaborate", text: "Bring a team or find one here. Team finder matches solo entrants by skill and track." },
+  { name: "Collaborate", text: "Build with a team of two to four. Every member counts on the floor." },
   { name: "Explore", text: "Choose one of eight security territories, from incident response to Web3." },
   { name: "Create", text: "Ship a working prototype in 24 hours, then present it to mentors and judges." },
 ];
@@ -67,38 +66,54 @@ export const JOURNEY = [
   },
 ];
 
-export const RULES = [
-  { name: "Respect everyone", text: "No harassment, in person or online. Treat every person on the floor as a teammate." },
-  { name: "Hack responsibly", text: "Attack only the targets you are given. Anything outside the sandbox stays off limits." },
-  { name: "Protect privacy", text: "Use test data. Never collect, share or publish anyone's personal information." },
-  { name: "Speak up", text: "If something feels wrong, tell an organiser. Reports stay confidential." },
+/* Adapted from the SandBox v2.0 FAQ, as the organisers asked. A null answer
+   shows "to be announced". */
+export type FaqItem = { q: string; a: string | null };
+export const FAQ: FaqItem[] = [
+  { q: "What is SandBox?", a: "SandBox v3.0 is a 24-hour cybersecurity hackathon organised by Aegis, the club of the Computer Science (Cyber Security) Department at Dayananda Sagar College of Engineering, Bengaluru." },
+  { q: "Who can participate?", a: "SandBox v3.0 is open to all college students passionate about cybersecurity and innovation." },
+  { q: "How do I register?", a: "Registration opens soon. The link goes up on this page the day it opens, and Aegis announces it on Instagram and LinkedIn." },
+  { q: "What should I bring?", a: "Bring your laptop, charger and any other devices you might need. Do not forget your student ID." },
+  { q: "Is there a code of conduct?", a: "Yes. Every participant follows the MLH Code of Conduct, which keeps the floor respectful and inclusive." },
+  { q: "Is the hackathon offline?", a: "Yes. SandBox v3.0 is an offline hackathon held at Dayananda Sagar College of Engineering, Bengaluru." },
+  { q: "What is the maximum team size?", a: "Each team can have a maximum of four members." },
+  { q: "Is there a registration fee?", a: "No. There is no registration fee to participate in SandBox v3.0." },
+  { q: "Can I participate without a team?", a: "No. Teamwork is essential at SandBox. Bring a duo, a trio or a full squad of four." },
+  { q: "Will food and accommodation be provided?", a: "Meals are provided during the event. Accommodation is not provided, so plan your stay and travel in advance." },
+  { q: "Will Wi-Fi be provided?", a: "The organisers make every effort to provide reliable Wi-Fi throughout the hackathon. Carry a backup, such as a mobile hotspot, so your build never stalls." },
+  { q: "What is the selection criteria?", a: "Teams are selected on the creativity, innovation and feasibility of the project idea they submit at registration." },
+  { q: "What does open innovation mean here?", a: "Open innovation is for cybersecurity projects that do not fit the other territories but still solve a security problem. Projects outside cybersecurity are not considered." },
 ];
 
-export const FAQ: { q: string; a: string | null }[] = [
-  { q: "What is SandBox?", a: "SandBox is a 24-hour cybersecurity hackathon organised by Aegis at Dayananda Sagar College of Engineering, Bengaluru. Version 3.0 is the third edition." },
-  { q: "Who can participate?", a: "Students who design, build or break software can apply. Full eligibility rules are announced with registration." },
-  { q: "How do I register?", a: "Fill in the registration form on this page once it opens. The organisers announce the selected teams before hour zero." },
-  { q: "Is the hackathon in person?", a: "Yes. SandBox runs on campus at Dayananda Sagar College of Engineering, Bengaluru." },
-  { q: "What is the maximum team size?", a: null },
-  { q: "Is there a registration fee?", a: null },
-  { q: "Can I participate without a team?", a: "Yes. Team finder opens with registration and matches solo entrants by skill and track. Your phone number and email stay private." },
-  { q: "What should I bring?", a: "Bring a laptop, its charger and your college ID. Pack anything else you need for 24 hours on campus." },
-  { q: "Are food, accommodation and Wi-Fi provided?", a: null },
-  { q: "How are teams selected?", a: null },
-  { q: "How do I report an incident?", a: "Tell an organiser on the floor. Every report goes to the organising team and stays confidential. The incident contact is announced with registration." },
+/* Ways to partner. The organisers shape each package with the sponsor. */
+export const PARTNER_WAYS = [
+  { name: "Set a challenge", text: "Bring a real security problem. Teams build against it for 24 hours." },
+  { name: "Own a territory", text: "Put your name on one of the eight zones, from AI security to Web3." },
+  { name: "Teach on the floor", text: "Run a workshop or a tool demo for builders in the middle of the build." },
+  { name: "Meet the builders", text: "Talk to students who can build a system and then break it. Hire early." },
+  { name: "Show up on campus", text: "Your brand on stage, around the venue and on this site." },
 ];
 
-export const TIERS = [
-  { name: "Title", text: "Names the edition and opens the ceremony.", slots: 1 },
-  { name: "Platinum", text: "Headline partners with a territory of their own.", slots: 2 },
-  { name: "Gold", text: "Partners who equip builders with tools and credits.", slots: 3 },
-  { name: "Community", text: "Clubs and communities who bring people and mentors.", slots: 4 },
-];
+export const ORG = {
+  club: "Aegis",
+  dept: "Department of Computer Science and Engineering (Cyber Security)",
+  email: "aegis-cscyber@dayanandasagar.edu",
+};
+
+export const SOCIALS = [
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/dsce_cscy/", handle: "@dsce_cscy", cta: "Follow" },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/aegis-cs-cyber-dsce/", handle: "Aegis CS Cyber, DSCE", cta: "Connect" },
+] as const;
+
+export const MAIL = `mailto:${ORG.email}`;
+export const SPONSOR_MAIL = `${MAIL}?subject=${encodeURIComponent("Sponsoring SandBox v3.0")}`;
+
+export const ADDRESS = ["Shavige Malleshwara Hills, Kumaraswamy Layout", "Bengaluru, Karnataka 560078"];
 
 export const TAPE = [
   "SandBox v3.0",
   "Containment breach authorised",
-  "24h live ops",
+  "24 hours non-stop",
   "Bengaluru, DSCE",
   "Beyond the boundary",
   "Build",
@@ -149,6 +164,7 @@ export const EDITIONS = [
     n: "01",
     name: "SandBox v1.0",
     year: "Year to be confirmed",
+    real: false,
     line: "The first edition. One room, one night, one question: what breaks first?",
     stats: [
       { k: "Teams", v: "40" },
@@ -160,13 +176,15 @@ export const EDITIONS = [
   {
     n: "02",
     name: "SandBox v2.0",
-    year: "2026",
-    line: "The second edition grew the floor, the tracks and the number of things broken on purpose.",
+    year: "7 to 8 March 2026",
+    line: "The second edition ran as a national-level 24-hour cybersecurity hackathon on Devfolio, with eight themes and teams of one to four. Registrations ran from 1 to 28 February 2026.",
     stats: [
-      { k: "Teams", v: "75" },
       { k: "Hours", v: "24" },
-      { k: "Tracks", v: "08" },
+      { k: "Themes", v: "08" },
+      { k: "Team size", v: "1–4" },
+      { k: "Fee", v: "₹0" },
     ],
+    real: true,
     frames: ["Registration desk", "Team huddle", "Sponsor booths", "3 a.m. debugging", "Judging panel", "Closing ceremony"],
   },
 ];

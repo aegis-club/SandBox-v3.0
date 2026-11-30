@@ -7,7 +7,7 @@ import { FAQ, NAV, ZONES } from "../../src/data";
 /* These tests render the whole page and guard its structure: the section
    order, the landmarks, the headings, and the links between them. */
 
-const SECTION_ORDER = ["top", "experience", "territories", "journey", "live", "rules", "archive", "venue", "faq", "sponsors", "register"];
+const SECTION_ORDER = ["top", "experience", "territories", "journey", "venue", "archive", "sponsors", "faq", "register"];
 
 function renderApp() {
   return render(<App />);
@@ -89,7 +89,7 @@ describe("page structure", () => {
     const { container } = renderApp();
     const cta = container.querySelector(".hero__cta a.btn--ink");
     expect(cta).toHaveAttribute("href", "#register");
-    expect(cta).toHaveTextContent("Request entry");
+    expect(cta).toHaveTextContent("Registrations open soon");
   });
 
   it("gives every button and link an accessible name", () => {
@@ -140,7 +140,14 @@ describe("FAQ", () => {
 });
 
 describe("live ops", () => {
-  it("switches between the before, live, and after boards", async () => {
+  it("stays off the page before the event", () => {
+    window.history.replaceState(null, "", "/");
+    const { container } = renderApp();
+    expect(container.querySelector("#live")).toBeNull();
+  });
+
+  it("switches between the before, live, and after boards in preview", async () => {
+    window.history.replaceState(null, "", "/?preview");
     const user = userEvent.setup();
     renderApp();
     const group = screen.getByRole("group", { name: "Preview the live board" });

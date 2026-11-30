@@ -6,9 +6,34 @@ import { Mark } from "./Mark";
 import { Wordmark } from "./Wordmark";
 import { EASE } from "./Reveal";
 
+/* The section whose body crosses the middle of the screen. */
+function useActive(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const seen = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) seen.set(e.target.id, e.isIntersecting);
+        setActive(ids.find((id) => seen.get(id)) ?? null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return active;
+}
+
+const IDS = NAV.map((n) => n.href.slice(1));
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const { now, stage } = useClock();
+  const active = useActive(IDS);
 
   useEffect(() => {
     document.documentElement.classList.toggle("is-locked", open);
@@ -27,7 +52,7 @@ export function Header() {
         </a>
         <nav className="nav" aria-label="Sections">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
+            <a key={n.href} href={n.href} aria-current={active === n.href.slice(1) ? "location" : undefined}>
               {n.label}
             </a>
           ))}
@@ -47,7 +72,7 @@ export function Header() {
           )}
         </AnimatePresence>
         <a className="btn btn--ink btn--sm" href="#register">
-          Request entry
+          Opening soon
         </a>
         <button
           className="menu-btn"
@@ -71,10 +96,11 @@ export function Header() {
             transition={{ duration: 0.55, ease: EASE }}
           >
             <nav aria-label="Sections">
-              {[...NAV, { href: "#register", label: "Request entry" }].map((n, i) => (
+              {[...NAV, { href: "#register", label: "Opening soon" }].map((n, i) => (
                 <motion.a
                   key={n.href}
                   href={n.href}
+                  aria-current={active === n.href.slice(1) ? "location" : undefined}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}

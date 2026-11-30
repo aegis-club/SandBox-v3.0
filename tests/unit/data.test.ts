@@ -13,9 +13,8 @@ import {
   MLH,
   NAV,
   PILLARS,
-  RULES,
+  PARTNER_WAYS,
   TAPE,
-  TIERS,
   ZONES,
 } from "../../src/data";
 
@@ -91,9 +90,8 @@ describe("other sections", () => {
     expect(LOOP.map((l) => l.word)).toEqual(["Build", "Break", "Experiment", "Repeat"]);
   });
 
-  it("has three pillars and four rules", () => {
+  it("has three pillars", () => {
     expect(PILLARS).toHaveLength(3);
-    expect(RULES).toHaveLength(4);
   });
 
   it("has unique FAQ questions", () => {
@@ -101,9 +99,10 @@ describe("other sections", () => {
     expect(FAQ.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("has the four sponsor tiers in order with at least one slot each", () => {
-    expect(TIERS.map((t) => t.name)).toEqual(["Title", "Platinum", "Gold", "Community"]);
-    for (const t of TIERS) expect(t.slots).toBeGreaterThan(0);
+  it("lists unique ways to partner, each with a description", () => {
+    expect(PARTNER_WAYS.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(PARTNER_WAYS.map((w) => w.name)).size).toBe(PARTNER_WAYS.length);
+    for (const w of PARTNER_WAYS) expect(w.text.length).toBeGreaterThan(10);
   });
 
   it("has two past editions with six frames each and unique frame captions", () => {
@@ -114,7 +113,11 @@ describe("other sections", () => {
     }
   });
 
+});
+
+describe("tape", () => {
   it("has a non-empty tape with unique phrases", () => {
+    expect(TAPE.length).toBeGreaterThan(0);
     expect(new Set(TAPE).size).toBe(TAPE.length);
   });
 });

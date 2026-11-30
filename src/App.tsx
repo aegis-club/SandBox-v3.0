@@ -3,7 +3,7 @@ import "lenis/dist/lenis.css";
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { Archive } from "./components/Archive";
-import { ClockProvider } from "./components/Clock";
+import { ClockProvider, stageAt } from "./components/Clock";
 import { Close } from "./components/Close";
 import { Faq } from "./components/Faq";
 import { Header } from "./components/Header";
@@ -13,11 +13,14 @@ import { LiveOps } from "./components/LiveOps";
 import { PalettePick } from "./components/PalettePick";
 import { Loop } from "./components/Loop";
 import { Register } from "./components/Register";
-import { Rules } from "./components/Rules";
 import { Sponsors } from "./components/Sponsors";
 import { Tape } from "./components/Tape";
 import { Territories } from "./components/Territories";
 import { Venue } from "./components/Venue";
+
+/* The live board belongs to the event itself. Before hour zero it stays off
+   the page; the team previews it with any ?preview link. */
+const showLive = () => new URLSearchParams(window.location.search).has("preview") || stageAt(Date.now()) !== "before";
 
 export default function App() {
   useEffect(() => {
@@ -39,12 +42,11 @@ export default function App() {
         <Tape />
         <Territories />
         <Journey />
-        <LiveOps />
-        <Rules />
-        <Archive />
+        {showLive() && <LiveOps />}
         <Venue />
-        <Faq />
+        <Archive />
         <Sponsors />
+        <Faq />
         <Register />
       </main>
       <Close />

@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 /* Disaster checks on the real production build, in a real browser,
    on desktop, tablet, and phone sizes. */
 
-const SECTIONS = ["top", "experience", "territories", "journey", "live", "rules", "archive", "venue", "faq", "sponsors", "register"];
+const SECTIONS = ["top", "experience", "territories", "journey", "venue", "archive", "sponsors", "faq", "register"];
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -83,7 +83,7 @@ test.describe("home page", () => {
   });
 
   test("switches the live board through every stage", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/?preview");
     const group = page.getByRole("group", { name: "Preview the live board" });
     await group.scrollIntoViewIfNeeded();
     await group.getByRole("button", { name: "Live" }).click();
