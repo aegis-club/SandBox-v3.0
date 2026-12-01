@@ -38,7 +38,7 @@ Dayananda Sagar College of Engineering, Bengaluru, in 2027.
 | **Venue** | A poster map of the streets around DSCE, with a switch to Google Maps. |
 | **FAQ, sponsors, register** | Answers, open sponsor slots, and the request-entry steps. |
 
-> **Sample data:** The event date, live schedule, announcements, archive photos, and archive figures are placeholders. The site labels each one as a sample. Replace them in `src/data.ts`.
+> **Sample data:** The event date, live schedule, and announcements are placeholders. Archive photos are real and served from Cloudinary as WebP (upload with `scripts/upload-photos.mjs`). The site labels each one as a sample. Replace them in `src/data.ts`.
 
 <br />
 

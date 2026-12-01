@@ -7,7 +7,7 @@ export default defineConfig({
   server: { port: 5173, strictPort: false },
   build: {
     rollupOptions: {
-      input: { main: resolve(import.meta.dirname, "index.html"), lab: resolve(import.meta.dirname, "logo-lab.html"), heroes: resolve(import.meta.dirname, "hero-lab.html"), venues: resolve(import.meta.dirname, "venue-lab.html"), breaks: resolve(import.meta.dirname, "break-lab.html") },
+      input: { main: resolve(import.meta.dirname, "index.html"), lab: resolve(import.meta.dirname, "logo-lab.html"), heroes: resolve(import.meta.dirname, "hero-lab.html"), venues: resolve(import.meta.dirname, "venue-lab.html"), breaks: resolve(import.meta.dirname, "break-lab.html"), frames: resolve(import.meta.dirname, "frame-lab.html") },
     },
   },
 });

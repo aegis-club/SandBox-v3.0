@@ -93,6 +93,7 @@ test.describe("home page", () => {
   });
 
   test("has no serious accessibility problems", async ({ page }) => {
+    test.setTimeout(60_000); // scrolls the whole page, then audits it
     await page.goto("/");
     await scrollThrough(page);
     await page.evaluate(() => window.scrollTo(0, 0));

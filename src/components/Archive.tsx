@@ -1,59 +1,65 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { EDITIONS } from "../data";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { cld, EDITIONS, type Frame } from "../data";
 import { Title } from "./Reveal";
 
-const WIDE = "(min-width: 60rem) and (hover: hover)";
+/* Frame treatments, tried side by side in frame-lab.html. */
+export const FRAME_STYLES = ["print", "polaroid", "slide", "tape", "viewfinder"] as const;
+export type FrameStyle = (typeof FRAME_STYLES)[number];
+const SITE_FRAME: FrameStyle = "print";
 
-/* A film strip of photo frames. On wide screens scroll moves the film.
-   On phones the film scrolls sideways under the thumb. */
-function Film({ frames, edition, dir }: { frames: string[]; edition: string; dir: 1 | -1 }) {
+/* A film strip that runs on its own. Hovering (or focusing) the strip stops
+   it, and the photo under the pointer steps forward. Every frame is the same
+   4:3 size; tall photos are cropped toward the top to keep faces in. The run
+   is drawn twice so the loop is seamless; the copy is hidden from assistive
+   tech. With reduced motion the strip is a plain sideways scroller. */
+export function Film({ frames, label, dir = 1, look = SITE_FRAME }: { frames: Frame[]; label: string; dir?: 1 | -1; look?: FrameStyle }) {
+  const style = { "--dur": `${frames.length * 5}s` } as CSSProperties;
   const ref = useRef<HTMLDivElement>(null);
-  const run = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
-  const [wide, setWide] = useState(false);
-  const [dist, setDist] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0.1, 0.9], dir === 1 ? [0, -dist] : [-dist, 0]);
+  const [seen, setSeen] = useState(true);
 
+  // Run the strip only while it is on screen.
   useEffect(() => {
-    const mq = window.matchMedia(WIDE);
-    const measure = () => {
-      setWide(mq.matches && !reduce);
-      if (ref.current && run.current) setDist(Math.max(0, run.current.scrollWidth - ref.current.clientWidth));
-    };
-    measure();
-    mq.addEventListener("change", measure);
-    window.addEventListener("resize", measure);
-    return () => {
-      mq.removeEventListener("change", measure);
-      window.removeEventListener("resize", measure);
-    };
-  }, [reduce]);
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div
-      className={`film${wide ? " film--driven" : ""}`}
       ref={ref}
+      className={`film film--${look}${dir === -1 ? " film--rev" : ""}${seen ? "" : " is-off"}`}
       role="region"
-      aria-label={`${edition} photos`}
-      tabIndex={wide ? undefined : 0}
+      aria-label={label}
+      tabIndex={0}
     >
-      <motion.ol className="film__run" ref={run} style={wide ? { x } : undefined}>
-        {frames.map((f, i) => (
-          <li key={f} className="frame">
-            <div className="frame__ph" role="img" aria-label={`Photo placeholder: ${f}`}>
-              <span className="frame__no">{String(i + 1).padStart(2, "0")}</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <rect width="20" height="20" />
-                <ellipse cx="10" cy="10" rx="3.2" ry="6.4" transform="rotate(32 10 10)" />
-              </svg>
-              <span className="frame__tag">Photo placeholder</span>
-            </div>
-            <p className="frame__cap">{f}</p>
-          </li>
-        ))}
-      </motion.ol>
+      <ol className="film__run" style={style}>
+        {[...frames, ...frames].map((f, i) => {
+          const copy = i >= frames.length;
+          const tall = (f.h ?? 0) > (f.w ?? 0);
+          return (
+            <li key={i} className={`frame${copy ? " frame--copy" : ""}`} aria-hidden={copy || undefined}>
+              <div className={`frame__media${tall ? " frame__media--tall" : ""}`}>
+                {f.src && (
+                  <img
+                    src={cld(f.src, 800)}
+                    srcSet={`${cld(f.src, 480)} 480w, ${cld(f.src, 800)} 800w, ${cld(f.src, 1200)} 1200w`}
+                    sizes="(min-width: 40rem) 21rem, 60vw"
+                    alt={copy ? "" : (f.alt ?? f.cap)}
+                    width={400}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    style={f.pos ? { objectPosition: f.pos } : undefined}
+                  />
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -64,7 +70,7 @@ export function Archive() {
       <div className="wrap">
         <div className="head">
           <Title id="archive-title">Two editions in.</Title>
-          <p className="lead">SandBox has run twice at DSCE. Photos, and the first edition's figures, are placeholders until the real ones arrive.</p>
+          <p className="lead">SandBox has run twice at DSCE, and grown each time.</p>
         </div>
       </div>
       {EDITIONS.map((e, i) => (
@@ -88,7 +94,7 @@ export function Archive() {
               {!e.real && <p className="edition-row__sample">Sample figures</p>}
             </div>
           </div>
-          <Film frames={e.frames} edition={e.name} dir={i % 2 ? -1 : 1} />
+          <Film frames={e.frames} label={`${e.name} photos`} dir={i % 2 ? -1 : 1} />
         </article>
       ))}
     </section>

@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   ANNOUNCEMENTS,
   DIRECTIONS,
+  cld,
   EDITIONS,
   EVENT,
   FAQ,
-  GMAP_EMBED,
   GMAP_LINK,
+  gmapAt,
   LIVE_PHASES,
   LOOP,
-  MLH,
   NAV,
   PILLARS,
   PARTNER_WAYS,
@@ -89,12 +89,23 @@ describe("other sections", () => {
     for (const w of PARTNER_WAYS) expect(w.text.length).toBeGreaterThan(10);
   });
 
-  it("has two past editions with six frames each and unique frame captions", () => {
+  it("has two past editions with unique frame captions", () => {
     expect(EDITIONS.map((e) => e.name)).toEqual(["SandBox v1.0", "SandBox v2.0"]);
     for (const e of EDITIONS) {
-      expect(e.frames).toHaveLength(6);
-      expect(new Set(e.frames).size).toBe(6);
+      expect(e.frames.length).toBeGreaterThanOrEqual(6);
+      expect(new Set(e.frames.map((f) => f.cap)).size).toBe(e.frames.length);
     }
+  });
+
+  it("serves every edition's photos from Cloudinary as unique WebP files with alt text", () => {
+    const photos = EDITIONS.flatMap((e) => e.frames);
+    expect(photos.length).toBe(38);
+    for (const f of photos) {
+      expect(f.src).toMatch(/\.webp$/);
+      expect(f.alt?.length).toBeGreaterThan(10);
+      expect(cld(f.src!, 800)).toMatch(/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/c_limit,w_800,q_auto\//);
+    }
+    expect(new Set(photos.map((f) => f.src)).size).toBe(photos.length);
   });
 
 });
@@ -113,12 +124,13 @@ describe("links", () => {
   });
 
   it("uses https for every external link", () => {
-    for (const url of [MLH, DIRECTIONS, GMAP_LINK, GMAP_EMBED]) {
+    for (const url of [DIRECTIONS, GMAP_LINK, gmapAt(16), gmapAt(17, true)]) {
       expect(new URL(url).protocol).toBe("https:");
     }
   });
 
   it("embeds Google Maps through the embed path, which allows framing", () => {
-    expect(GMAP_EMBED.startsWith("https://www.google.com/maps/embed?")).toBe(true);
+    expect(gmapAt(16).startsWith("https://www.google.com/maps/embed?")).toBe(true);
+    expect(gmapAt(17, true)).toContain("!5e1");
   });
 });
