@@ -17,7 +17,7 @@ export function Register() {
             <i aria-hidden="true" />
             Not open yet
           </p>
-          <p className="lead">The form and the 2027 dates arrive together. Until then, pick a territory and find your team of two to four.</p>
+          <p className="lead">The form and the 2027 dates arrive together. Until then, pick a problem statement and find your team of two to four.</p>
           <div className="soon__follow">
             <p>Follow Aegis to hear the moment it opens.</p>
             <SocialRow className="icons--ink" />

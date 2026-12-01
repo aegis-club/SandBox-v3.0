@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 /* Disaster checks on the real production build, in a real browser,
    on desktop, tablet, and phone sizes. */
 
-const SECTIONS = ["top", "experience", "territories", "journey", "venue", "archive", "sponsors", "faq", "register"];
+const SECTIONS = ["top", "experience", "territories", "venue", "archive", "sponsors", "faq", "register"];
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -109,7 +109,7 @@ test.describe("navigation", () => {
   test("reaches each section from the header or the menu", async ({ page }, info) => {
     await page.goto("/");
     const narrow = (page.viewportSize()?.width ?? 1440) < 1152;
-    for (const id of ["territories", "journey", "venue", "faq"]) {
+    for (const id of ["territories", "venue", "faq"]) {
       if (narrow) {
         await page.locator(".menu-btn").click();
         await page.locator(`#menu a[href="#${id}"]`).click();

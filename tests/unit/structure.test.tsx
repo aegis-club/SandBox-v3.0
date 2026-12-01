@@ -7,7 +7,7 @@ import { FAQ, NAV, ZONES } from "../../src/data";
 /* These tests render the whole page and guard its structure: the section
    order, the landmarks, the headings, and the links between them. */
 
-const SECTION_ORDER = ["top", "experience", "territories", "journey", "venue", "archive", "sponsors", "faq", "register"];
+const SECTION_ORDER = ["top", "experience", "territories", "venue", "archive", "sponsors", "faq", "register"];
 
 function renderApp() {
   return render(<App />);
@@ -101,19 +101,19 @@ describe("page structure", () => {
   });
 });
 
-describe("territories", () => {
-  it("shows one tab per territory, with the first selected", () => {
+describe("problem statements", () => {
+  it("shows one tab per statement, with the first selected", () => {
     renderApp();
-    const list = screen.getByRole("tablist", { name: "Territories" });
+    const list = screen.getByRole("tablist", { name: "Problem statements" });
     const tabs = within(list).getAllByRole("tab");
     expect(tabs).toHaveLength(ZONES.length);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
   });
 
-  it("switches the briefing with a click and with the arrow keys", async () => {
+  it("switches the brief with a click and with the arrow keys", async () => {
     const user = userEvent.setup();
     renderApp();
-    const tabs = within(screen.getByRole("tablist", { name: "Territories" })).getAllByRole("tab");
+    const tabs = within(screen.getByRole("tablist", { name: "Problem statements" })).getAllByRole("tab");
     await user.click(tabs[2]);
     expect(tabs[2]).toHaveAttribute("aria-selected", "true");
     expect(await screen.findByRole("heading", { level: 3, name: ZONES[2].name })).toBeInTheDocument();

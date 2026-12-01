@@ -4,17 +4,16 @@ import { Strip } from "./Strip";
 
 const ROWS: { tone: "ink" | "paper"; cap: string; shift: number }[] = [
   { tone: "paper", cap: "V3.0", shift: -30 },
-  { tone: "ink", cap: "24H", shift: 36 },
+  { tone: "ink", cap: "2027", shift: 36 },
 ];
 
-/* The hero facts. Each one matches the FAQ. */
-const FACTS: { k: string; v: string; live?: boolean }[] = [
-  { k: "Duration", v: "24 hours, non-stop" },
-  { k: "Where", v: "In person, DSCE Bengaluru" },
-  { k: "Territories", v: "Eight security zones" },
-  { k: "Teams", v: "Two to four" },
-  { k: "Fee", v: "None" },
-  { k: "Registration", v: "Opens soon", live: true },
+/* Three facts, one line. Each fact appears once in the hero: the headline
+   owns "24 hours", the strip caps own the edition and the year, the lead owns
+   Aegis, and this bar owns the place, the team size and the fee. */
+const FACTS: { v: string; k: string }[] = [
+  { v: "DSCE", k: "Bengaluru" },
+  { v: "2–4", k: "Per team" },
+  { v: "₹0", k: "Entry fee" },
 ];
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -138,8 +137,8 @@ export function Hero() {
                 24 hours to break things and <span>build them back safer.</span>
               </p>
               <p className="lead">
-                A cybersecurity hackathon by Aegis, back for its third edition. Eight security territories, one campus,
-                one night at Dayananda Sagar College of Engineering, Bengaluru.
+                A cybersecurity hackathon by Aegis. Bring a team, pick a problem, and build something that survives
+                your own attack.
               </p>
               <div className="hero__cta">
                 <a className="btn btn--ink" href="#register">
@@ -147,30 +146,19 @@ export function Hero() {
                   <Arrow />
                 </a>
                 <a className="btn btn--line" href="#territories">
-                  Explore territories
+                  See problem statements
                 </a>
               </div>
             </div>
-            <dl className="facts">
+            <ul className="tally" aria-label="At a glance">
               {FACTS.map((f) => (
-                <div key={f.k}>
-                  <dt>{f.k}</dt>
-                  <dd>
-                    {f.live && <i aria-hidden="true" />}
-                    {f.v}
-                  </dd>
-                </div>
+                <li key={f.k}>
+                  <b>{f.v}</b>
+                  <span>{f.k}</span>
+                </li>
               ))}
-            </dl>
+            </ul>
           </motion.div>
-          <p className="edition" aria-hidden="true">
-            <RegMark />
-            <span>Edition 03</span>
-            <span>Aegis</span>
-            <span>DSCE Bengaluru</span>
-            <span>2027</span>
-            <RegMark />
-          </p>
         </div>
         {!reduce && (
           <motion.div className="hero__inside" style={{ clipPath: clip, visibility }} aria-hidden="true">

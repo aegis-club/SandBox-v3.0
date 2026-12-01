@@ -1,8 +1,7 @@
 export const TBA = "To be announced";
 
 export const NAV = [
-  { href: "#territories", label: "Territories" },
-  { href: "#journey", label: "Journey" },
+  { href: "#territories", label: "Problems" },
   { href: "#venue", label: "Venue" },
   { href: "#archive", label: "Archive" },
   { href: "#sponsors", label: "Sponsors" },
@@ -18,80 +17,53 @@ export const LOOP = [
 
 export const PILLARS = [
   { name: "Collaborate", text: "Build with a team of two to four. Every member counts on the floor." },
-  { name: "Explore", text: "Choose one of eight security territories, from incident response to Web3." },
+  { name: "Explore", text: "Choose a security territory, from AI security to fraud and identity." },
   { name: "Create", text: "Ship a working prototype in 24 hours, then present it to mentors and judges." },
 ];
 
-export const ZONES = [
-  { name: "Threat detection and incident response", short: "Threat detection", body: "Spot intrusions early, triage the alerts that matter and coordinate the response before damage spreads.", tags: ["SIEM and log analytics", "Anomaly detection", "Automated playbooks"] },
-  { name: "AI security copilot", short: "AI security copilot", body: "Build assistants that help analysts investigate faster, without leaking what they see.", tags: ["Alert summaries", "Prompt-injection guardrails", "Analyst-in-the-loop review"] },
-  { name: "Application security", short: "Application security", body: "Find and fix flaws before attackers do, from the pull request to production.", tags: ["Static and dynamic analysis", "Dependency risk", "Secure defaults"] },
-  { name: "Web3 security", short: "Web3 security", body: "Harden smart contracts, wallets and the bridges between chains.", tags: ["Contract auditing", "Transaction monitoring", "Wallet safety"] },
-  { name: "Data privacy and protection", short: "Data privacy", body: "Keep personal data minimal, encrypted and accountable, from collection to deletion.", tags: ["Consent and minimisation", "Encryption and key management", "Anonymisation"] },
-  { name: "Gamification in cybersecurity", short: "Gamification", body: "Teach security through play, with challenges, simulations and capture-the-flag rounds.", tags: ["CTF platforms", "Phishing simulations", "Awareness games"] },
-  { name: "Dark web monitoring", short: "Dark web monitoring", body: "Track leaked credentials and threat chatter before they turn into incidents.", tags: ["Leak detection", "Threat intelligence feeds", "Ethical crawling"] },
-  { name: "Open innovation", short: "Open innovation", body: "A security idea that fits no other zone belongs here.", tags: ["Hardware and IoT", "Policy tooling", "Anything defensible"] },
-];
-
-export const JOURNEY = [
-  {
-    leg: "Before",
-    range: "01 to 03",
-    inside: false,
-    phases: [
-      { n: "01", name: "Registration opens", code: "Open the gates" },
-      { n: "02", name: "Registration closes", code: "Seal the perimeter" },
-      { n: "03", name: "Participant selection", code: "Clearance check" },
-    ],
-  },
-  {
-    leg: "Inside the sandbox",
-    range: "24 hours",
-    inside: true,
-    phases: [
-      { n: "04", name: "Hackathon begins", code: "Hour zero" },
-      { n: "05", name: "Development sessions", code: "Deep build" },
-      { n: "06", name: "Mentoring rounds", code: "Signal boost" },
-      { n: "07", name: "Judging", code: "Stress test" },
-    ],
-  },
-  {
-    leg: "After",
-    range: "08 to 09",
-    inside: false,
-    phases: [
-      { n: "08", name: "Results", code: "Decrypt" },
-      { n: "09", name: "Closing ceremony", code: "Exit the sandbox" },
-    ],
-  },
+/* Six problem statements, numbered PS-01 to PS-06. Nothing is final yet, so
+   the copy stays generic. `tags` are ideas to start from. */
+export type Zone = { name: string; short: string; body: string; tags: string[] };
+export const ZONES: Zone[] = [
+  { name: "AI security", short: "AI security", body: "Make AI systems safe to use and hard to abuse, from the model to the assistant built on top of it.", tags: ["Prompt-injection and jailbreak defence", "Data-poisoning detection", "Safe AI copilots for analysts"] },
+  { name: "Fraud and identity", short: "Fraud and identity", body: "Stop the scams that reach people first: fake messages, stolen logins and payment fraud.", tags: ["Detecting AI-written phishing", "UPI and payment fraud signals", "Phishing-resistant login"] },
+  { name: "Threat detection and response", short: "Threat detection", body: "Spot intrusions early, triage the alerts that matter and coordinate the response before damage spreads.", tags: ["Log anomaly detection", "Malware classified by behaviour", "Dark-web leak monitoring"] },
+  { name: "Application and cloud security", short: "App and cloud", body: "Find and fix flaws before attackers do, from the pull request to the cloud account.", tags: ["Code and dependency scanning", "Cloud and API misconfiguration", "Smart-contract auditing"] },
+  { name: "Open source", short: "Open source", body: "Build or harden open-source security tools that anyone can use, read and keep improving.", tags: ["Improve an existing security tool", "Package and supply-chain integrity", "Open detection rules and datasets"] },
+  { name: "Open innovation", short: "Open innovation", body: "Your idea fits none of the other five? Bring it anyway. The only rule is that it solves a real security problem.", tags: ["Security awareness and CTF games", "Hardware and IoT security", "Anything defensible"] },
 ];
 
 /* Adapted from the SandBox v2.0 FAQ, as the organisers asked. A null answer
    shows "to be announced". */
 export type FaqItem = { q: string; a: string | null };
 export const FAQ: FaqItem[] = [
-  { q: "What is SandBox?", a: "SandBox v3.0 is a 24-hour cybersecurity hackathon organised by Aegis, the club of the Computer Science (Cyber Security) Department at Dayananda Sagar College of Engineering, Bengaluru." },
   { q: "Who can participate?", a: "SandBox v3.0 is open to all college students passionate about cybersecurity and innovation." },
   { q: "How do I register?", a: "Registration opens soon. The link goes up on this page the day it opens, and Aegis announces it on Instagram and LinkedIn." },
+  { q: "How big can a team be?", a: "Two to four members. Solo entries are not accepted, so bring a duo, a trio or a full squad of four." },
+  { q: "Is there a registration fee?", a: "No. There is no registration fee to participate in SandBox v3.0." },
+  { q: "How are teams selected?", a: "Teams are selected on the creativity, innovation and feasibility of the project idea they submit at registration." },
+  { q: "Will food and accommodation be provided?", a: "Meals are provided during the event. Accommodation is not provided, so plan your stay and travel in advance." },
   { q: "What should I bring?", a: "Bring your laptop, charger and any other devices you might need. Do not forget your student ID." },
   { q: "Is there a code of conduct?", a: "Yes. Every participant follows the MLH Code of Conduct, which keeps the floor respectful and inclusive." },
-  { q: "Is the hackathon offline?", a: "Yes. SandBox v3.0 is an offline hackathon held at Dayananda Sagar College of Engineering, Bengaluru." },
-  { q: "What is the maximum team size?", a: "Each team can have a maximum of four members." },
-  { q: "Is there a registration fee?", a: "No. There is no registration fee to participate in SandBox v3.0." },
-  { q: "Can I participate without a team?", a: "No. Teamwork is essential at SandBox. Bring a duo, a trio or a full squad of four." },
-  { q: "Will food and accommodation be provided?", a: "Meals are provided during the event. Accommodation is not provided, so plan your stay and travel in advance." },
-  { q: "Will Wi-Fi be provided?", a: "The organisers make every effort to provide reliable Wi-Fi throughout the hackathon. Carry a backup, such as a mobile hotspot, so your build never stalls." },
-  { q: "What is the selection criteria?", a: "Teams are selected on the creativity, innovation and feasibility of the project idea they submit at registration." },
-  { q: "What does open innovation mean here?", a: "Open innovation is for cybersecurity projects that do not fit the other territories but still solve a security problem. Projects outside cybersecurity are not considered." },
 ];
 
-/* Ways to partner. The organisers shape each package with the sponsor. */
+/* Ways to partner: what a sponsor can bring. Food and prizes lead, because
+   they are what the event needs funded. The organisers shape each package. */
 export const PARTNER_WAYS = [
-  { name: "Set a challenge", text: "Bring a real security problem. Teams build against it for 24 hours." },
-  { name: "Own a territory", text: "Put your name on one of the eight zones, from AI security to Web3." },
-  { name: "Teach on the floor", text: "Run a workshop or a tool demo for builders in the middle of the build." },
-  { name: "Meet the builders", text: "Talk to students who can build a system and then break it. Hire early." },
-  { name: "Show up on campus", text: "Your brand on stage, around the venue and on this site." },
+  { name: "Feed the floor", text: "Sponsor the meals, midnight snacks and coffee that carry teams through 24 hours." },
+  { name: "Power the prizes", text: "Put up the prize pool, a category award, swag or certifications for the winners." },
+  { name: "Bring the tools", text: "Give teams credits and access to your cloud, APIs and security products." },
+  { name: "Mentor and judge", text: "Send engineers to unblock teams on the floor and score the final demos." },
+  { name: "Set a challenge", text: "Hand teams a real security problem from your work and see what they build." },
+  { name: "Meet the talent", text: "Spot strong builders early and talk to them about internships and hiring." },
+];
+
+/* Why partner: what a sponsor gets on the floor. */
+export const PARTNER_WHY = [
+  { name: "Your own track", text: "A custom track, judged on your problem." },
+  { name: "Live sessions", text: "Workshops and tool demos in the middle of the build." },
+  { name: "Side challenges", text: "Mini challenges and CTF rounds under your name." },
+  { name: "Your brand", text: "On stage, around the venue and on this site." },
 ];
 
 export const ORG = {
@@ -125,6 +97,11 @@ export const TAPE = [
 export const MLH = "https://mlh.io/code-of-conduct";
 export const PLACE = "Dayananda Sagar College of Engineering, Bengaluru";
 export const GMAP_EMBED = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(PLACE).replace(/%20/g, "+")}!6i16`;
+/* Google Maps at a given zoom, through the embed path (no API key). `!5e1`
+   switches the embed to satellite imagery. */
+const GMAP_Q = encodeURIComponent(PLACE).replace(/%20/g, "+");
+export const gmapAt = (zoom: number, satellite = false) =>
+  `https://www.google.com/maps/embed?origin=mfe&pb=!1m${satellite ? 4 : 3}!2m1!1s${GMAP_Q}${satellite ? "!5e1" : ""}!6i${zoom}`;
 export const GMAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`;
 export const DIRECTIONS =
   "https://www.google.com/maps/dir/?api=1&destination=Dayananda%20Sagar%20College%20of%20Engineering%2C%20Bengaluru";

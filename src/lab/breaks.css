@@ -1,0 +1,57 @@
+/* Break lab. Six break animations for the loop word. Lab only. */
+
+.bl-head { display: grid; gap: 1rem; padding: 2.5rem var(--pad) 3rem; background: var(--paper); }
+.bl-head h1 { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(2rem, 6vw, 4rem); line-height: 0.92; letter-spacing: -0.02em; }
+.bl-head p { max-width: 46em; color: var(--on-paper-2); }
+.bl-grid { display: grid; gap: 2px; padding: 2px; background: var(--ink-line); }
+@media (min-width: 60rem) { .bl-grid { grid-template-columns: 1fr 1fr; } }
+.bl-cell { display: grid; gap: 1rem; padding: 2rem var(--pad) 2.5rem; background: var(--ink); color: var(--paper); }
+.bl-cell h2 { display: flex; align-items: center; gap: 0.75rem; font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 1.25rem; }
+.bl-cell h2 b { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; background: var(--y); color: var(--ink); }
+.bl-cell h2 small { font-size: 0.6em; font-weight: 700; letter-spacing: 0.08em; color: var(--on-ink-2); }
+.bl-cell p { max-width: 34em; color: var(--on-ink-2); font-size: 0.9375rem; }
+
+/* The word, in the loop's active style. */
+.bk { display: block; width: 100%; padding: 2.5rem 0 2rem; text-align: left; cursor: crosshair; }
+.bk-word { position: relative; display: inline-block; font-weight: 900; font-stretch: 125%; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; color: var(--y); }
+.bk-ghost { color: transparent; }
+.bk-piece { position: absolute; inset: 0; }
+
+/* 1. Shards */
+.bk--shards .bk-piece { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.bk--shards.is-broken .bk-piece { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); transition: transform 0.7s cubic-bezier(0.2, 1.6, 0.35, 1) 0.15s; }
+.bk--shards.is-broken .bk-word { animation: bk-impact 0.3s steps(2, end) 0.12s; }
+@keyframes bk-impact { 25% { translate: -0.03em 0.01em; } 50% { translate: 0.03em -0.01em; } 75% { translate: -0.015em 0; } }
+
+/* 2. Glitch */
+.bk--glitch .bk-piece { transition: transform 0.25s steps(3, end); }
+.bk--glitch.is-broken .bk-piece { animation: bk-jolt 0.45s steps(1, end) calc(var(--i) * 0.03s) both; transform: translateX(var(--x)); }
+@keyframes bk-jolt { 0% { transform: translateX(calc(var(--x) * -2.5)); } 30% { transform: translateX(calc(var(--x) * 3)); } 55% { transform: translateX(calc(var(--x) * -1.4)); } 80% { transform: translateX(calc(var(--x) * 1.8)); } 100% { transform: translateX(var(--x)); } }
+.bk--glitch.is-broken .bk-piece:nth-child(3) { color: var(--paper); }
+
+/* 3. Topple */
+.bk-letter { display: inline-block; transform-origin: 50% 100%; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc((4 - var(--i)) * 0.04s); }
+.bk--topple.is-broken .bk-letter { transform: translateY(var(--y)) rotate(var(--r)); transition: transform 0.55s cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i) * 0.07s); }
+
+/* 4. Fault line */
+.bk-top { clip-path: polygon(-10% -30%, 110% -30%, 110% 48%, 91% 53%, 82% 45%, 70% 57%, 58% 41%, 47% 55%, 35% 44%, 22% 58%, 14% 46%, -10% 52%); }
+.bk-bottom { clip-path: polygon(-10% 52%, 14% 46%, 22% 58%, 35% 44%, 47% 55%, 58% 41%, 70% 57%, 82% 45%, 91% 53%, 110% 48%, 110% 130%, -10% 130%); }
+.bk-top, .bk-bottom { transition: transform 0.4s var(--out); }
+.bk--fault.is-broken .bk-top { transform: translate(-0.07em, -0.03em); transition: transform 0.6s var(--out) 0.35s; }
+.bk--fault.is-broken .bk-bottom { transform: translate(0.07em, 0.03em); transition: transform 0.6s var(--out) 0.35s; }
+.bk-crack { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bk-crack path { fill: none; stroke: var(--paper); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.2s; }
+.bk--fault.is-broken .bk-crack path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s steps(6, end); }
+
+/* 5. Block burst */
+.bk--blocks .bk-piece { transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d); }
+.bk--blocks.is-broken .bk-piece { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); transition: transform 0.55s var(--out) var(--d); }
+
+/* 6. Snap */
+.bk-left { clip-path: polygon(-10% -30%, 50% -30%, 47% 50%, 53% 130%, -10% 130%); transform-origin: 50% 50%; }
+.bk-right { clip-path: polygon(50% -30%, 110% -30%, 110% 130%, 53% 130%, 47% 50%); transform-origin: 50% 50%; }
+.bk-left, .bk-right { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.bk--snap.is-broken .bk-left { transform: rotate(-7deg) translate(-0.04em, 0.04em); transition: transform 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) 0.1s; }
+.bk--snap.is-broken .bk-right { transform: rotate(7deg) translate(0.04em, 0.04em); transition: transform 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) 0.1s; }
+
+@media (prefers-reduced-motion: reduce) { .bk * { transition: none !important; animation: none !important; } }

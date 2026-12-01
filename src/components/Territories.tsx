@@ -22,7 +22,6 @@ export function Territories() {
       }
     });
   };
-  const z = ZONES[i];
 
   const onKey = (e: KeyboardEvent) => {
     const map: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -40,11 +39,11 @@ export function Territories() {
     <section className="band band--paper" id="territories" aria-labelledby="terr-title">
       <div className="wrap">
         <div className="head">
-          <Title id="terr-title">Choose your territory.</Title>
-          <p className="lead">Eight zones are open. Select one to read its briefing.</p>
+          <Title id="terr-title">Problem statements.</Title>
+          <p className="lead">Six statements to build against. Select one to read its brief and the ideas it starts from.</p>
         </div>
         <div className="zones">
-          <div className="zones__map" role="tablist" aria-label="Territories" onKeyDown={onKey}>
+          <div className="zones__map" role="tablist" aria-label="Problem statements" onKeyDown={onKey}>
             {ZONES.map((zone, k) => (
               <button
                 key={zone.name}
@@ -66,34 +65,68 @@ export function Territories() {
                     transition={{ type: "spring", stiffness: 380, damping: 34 }}
                   />
                 )}
-                <span className="zone__code">Z-{pad(k + 1)}</span>
+                <span className="zone__top">
+                  <span className="zone__code">PS-{pad(k + 1)}</span>
+                  <svg className="zone__go" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M9.3 3.7 13.1 7.5 1 7.5 1 8.5 13.1 8.5 9.3 12.3 10 13 15 8 10 3z" />
+                  </svg>
+                </span>
                 <span className="zone__name">{zone.short}</span>
               </button>
             ))}
           </div>
           <article className="brief" ref={brief} id="brief" role="tabpanel" aria-labelledby={`z-${i}`} tabIndex={0}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={i}
-                className="brief__in"
-                initial={{ clipPath: "inset(0 0 100% 0)", y: 12 }}
-                animate={{ clipPath: "inset(0 0 0% 0)", y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                <h3 className="brief__name">{z.name}</h3>
-                <p className="brief__body">{z.body}</p>
-                <h4>Scout for</h4>
-                <ul className="tags">
-                  {z.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
+            <span className="brief__mark" aria-hidden="true">
+              {pad(i + 1)}
+            </span>
+            {/* Every brief sits in the same grid cell. The hidden copies size the
+                panel to the longest one, so switching never resizes the section. */}
+            <div className="brief__stack">
+              {ZONES.map((zone, k) => (
+                <div key={zone.name} className="brief__ghost" aria-hidden="true" inert>
+                  <BriefBody k={k} />
+                </div>
+              ))}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={i}
+                  className="brief__in"
+                  initial={{ clipPath: "inset(0 0 100% 0)", y: 12 }}
+                  animate={{ clipPath: "inset(0 0 0% 0)", y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <BriefBody k={i} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </article>
         </div>
       </div>
     </section>
+  );
+}
+
+function BriefBody({ k }: { k: number }) {
+  const z = ZONES[k];
+  return (
+    <>
+      <p className="brief__meta">
+        <span className="brief__code">PS-{pad(k + 1)}</span>
+        <span>
+          {pad(k + 1)} of {pad(ZONES.length)}
+        </span>
+      </p>
+      <h3 className="brief__name">{z.name}</h3>
+      <p className="brief__body">{z.body}</p>
+      <div className="brief__ideas">
+        <h4>Ideas to start from</h4>
+        <ul>
+          {z.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

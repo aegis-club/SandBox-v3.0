@@ -1,12 +1,12 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { ORG, PARTNER_WAYS, SPONSOR_MAIL } from "../data";
+import { ORG, PARTNER_WAYS, PARTNER_WHY, SPONSOR_MAIL } from "../data";
 import { Arrow } from "./Hero";
 import { listParent, Rule } from "./Reveal";
 import { StripTitle } from "./Strip";
 
-/* The sponsor pitch: no tiers, the ways to partner, and one easy way to get
-   in touch. The organisers build each package around the sponsor's goal. */
+/* The sponsor pitch: a short intro, what a partner can bring, what they get,
+   and one closing ask. No tiers: each package is built around the sponsor. */
 export function Sponsors() {
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
@@ -35,37 +35,52 @@ export function Sponsors() {
           </p>
         </div>
 
-        <motion.ul
-          className="partner__ways"
-          variants={listParent}
-          initial={reduce ? false : "hidden"}
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-        >
-          {PARTNER_WAYS.map((w) => (
-            <li key={w.name}>
-              <Rule />
-              <h3>{w.name}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))}
-        </motion.ul>
+        <div className="partner__block">
+          <h3 className="partner__k" id="partner-ways">Ways to partner</h3>
+          <motion.ul
+            className="partner__ways"
+            variants={listParent}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
+          >
+            {PARTNER_WAYS.map((w) => (
+              <li key={w.name}>
+                <Rule />
+                <h4>{w.name}</h4>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <div className="partner__block">
+          <h3 className="partner__k" id="partner-why">What you get</h3>
+          <ul className="partner__why">
+            {PARTNER_WHY.map((w) => (
+              <li key={w.name}>
+                <h4>{w.name}</h4>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="partner__ask">
           <div>
-            <h3 className="partner__ask-k">Become a sponsor</h3>
-            <p>Write to the organisers. We reply with the partnership options for 2027.</p>
+            <h3 className="partner__ask-k">Let's build something together.</h3>
+            <p>Your tools. Your challenges. Their ideas.</p>
           </div>
           <div className="partner__ask-do">
             <a className="btn btn--ink" href={SPONSOR_MAIL}>
-              <span>Write to us</span>
+              <span>Become a sponsor</span>
               <Arrow />
             </a>
-            <button type="button" className="btn btn--line" onClick={copy}>
-              <span>{copied ? "Email copied" : "Copy email"}</span>
-            </button>
             <p className="partner__mail">
               {ORG.email}
+              <button type="button" className="partner__copy" onClick={copy}>
+                {copied ? "Copied" : "Copy"}
+              </button>
               <span className="sr" aria-live="polite">
                 {copied ? "Email address copied" : ""}
               </span>

@@ -7,7 +7,6 @@ import {
   FAQ,
   GMAP_EMBED,
   GMAP_LINK,
-  JOURNEY,
   LIVE_PHASES,
   LOOP,
   MLH,
@@ -21,9 +20,10 @@ import {
 /* The site's copy and sample data. These tests stop an edit from breaking
    the facts the page relies on: counts, order, and links. */
 
-describe("territories", () => {
-  it("has exactly eight territories", () => {
-    expect(ZONES).toHaveLength(8);
+describe("problem statements", () => {
+  it("has six statements, ending with open source and open innovation", () => {
+    expect(ZONES).toHaveLength(6);
+    expect(ZONES.slice(-2).map((z) => z.name)).toEqual(["Open source", "Open innovation"]);
   });
 
   it("gives every territory a unique name, a short name, a body, and three tags", () => {
@@ -35,23 +35,6 @@ describe("territories", () => {
       expect(z.body.trim()).not.toBe("");
       expect(z.tags).toHaveLength(3);
     }
-  });
-});
-
-describe("journey", () => {
-  const phases = JOURNEY.flatMap((leg) => leg.phases);
-
-  it("has nine phases numbered 01 to 09 in order", () => {
-    expect(phases.map((p) => p.n)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
-  });
-
-  it("has three legs, and only the middle leg is inside the sandbox", () => {
-    expect(JOURNEY).toHaveLength(3);
-    expect(JOURNEY.map((leg) => leg.inside)).toEqual([false, true, false]);
-  });
-
-  it("puts phases 04 to 07 inside the sandbox", () => {
-    expect(JOURNEY[1].phases.map((p) => p.n)).toEqual(["04", "05", "06", "07"]);
   });
 });
 
@@ -70,8 +53,9 @@ describe("live schedule", () => {
     for (const p of LIVE_PHASES) expect(p.to).toBeGreaterThan(p.from);
   });
 
-  it("uses the same phase numbers and names as the journey's inside leg", () => {
-    expect(LIVE_PHASES.map((p) => [p.n, p.name])).toEqual(JOURNEY[1].phases.map((p) => [p.n, p.name]));
+  it("gives every phase a unique number and name", () => {
+    expect(new Set(LIVE_PHASES.map((p) => p.n)).size).toBe(LIVE_PHASES.length);
+    expect(new Set(LIVE_PHASES.map((p) => p.name)).size).toBe(LIVE_PHASES.length);
   });
 
   it("keeps announcements in order and inside the event", () => {

@@ -12,9 +12,8 @@ function Lab() {
       <header className="hl-lab-head">
         <h1>SandBox hero lab</h1>
         <p>
-          Six hero studies. Each starts from a pattern seen on a current event site and is rebuilt in the SandBox poster
-          world. Every study fills one screen; hover and move the mouse, and try them on a phone. Pick one, or name the
-          parts to combine.
+          Five hero studies. All keep the same yellow grid, the same two strips and the same edition line as the
+          site; only the content under the strips changes. Pick a letter, or name the parts to combine.
         </p>
         <nav aria-label="Studies" className="hl-lab-jump">
           {HEROES.map((h) => (

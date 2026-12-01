@@ -3,27 +3,43 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LOOP, PILLARS } from "../data";
 import { listParent, Rule } from "./Reveal";
 
-/* "Break" breaks. Six shards tile the word along jagged cracks; when the word
-   is active they jump apart and tilt, and they snap back when it is not. */
-const SHARDS = [
-  { clip: "polygon(-10% -30%, 38% -30%, 30% 46%, -10% 58%)", o: "16% 14%", dx: -0.05, dy: -0.06, r: -3 },
-  { clip: "polygon(38% -30%, 71% -30%, 61% 38%, 30% 46%)", o: "50% 8%", dx: 0, dy: -0.09, r: 2 },
-  { clip: "polygon(71% -30%, 110% -30%, 110% 54%, 61% 38%)", o: "86% 12%", dx: 0.06, dy: -0.05, r: 3 },
-  { clip: "polygon(-10% 58%, 30% 46%, 44% 130%, -10% 130%)", o: "16% 86%", dx: -0.06, dy: 0.06, r: 2.5 },
-  { clip: "polygon(30% 46%, 61% 38%, 75% 130%, 44% 130%)", o: "53% 84%", dx: 0.01, dy: 0.08, r: -2 },
-  { clip: "polygon(61% 38%, 110% 54%, 110% 130%, 75% 130%)", o: "86% 84%", dx: 0.07, dy: 0.05, r: -3 },
+/* "Break" breaks. Five horizontal slices jolt sideways in hard steps, like a
+   corrupted signal, and the letters turn grainy: SVG noise roughens their
+   edges and punches speckled holes through them, flickering between three
+   seeds. When the word is not active it settles back, clean. */
+const SLICES = [
+  { t: 0, b: 78, x: -0.08 },
+  { t: 22, b: 60, x: 0.12 },
+  { t: 40, b: 42, x: -0.04 },
+  { t: 58, b: 22, x: 0.09 },
+  { t: 78, b: 0, x: -0.11 },
 ];
 
-function Shatter({ word, broken }: { word: string; broken: boolean }) {
+function GrainFilters() {
   return (
-    <span className={`loop__word shatter${broken ? " is-broken" : ""}`}>
-      <span className="shatter__base">{word}</span>
-      {SHARDS.map((s, k) => (
+    <svg className="grain-defs" aria-hidden="true" focusable="false">
+      {[3, 11, 27].map((seed, k) => (
+        <filter key={seed} id={`grain-${k}`} x="-10%" y="-25%" width="120%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed={seed} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.25" result="speckle" />
+          <feComposite in="rough" in2="speckle" operator="in" />
+        </filter>
+      ))}
+    </svg>
+  );
+}
+
+function Glitch({ word, broken }: { word: string; broken: boolean }) {
+  return (
+    <span className={`loop__word glitch${broken ? " is-broken" : ""}`}>
+      <span className="glitch__base">{word}</span>
+      {SLICES.map((s, k) => (
         <span
           key={k}
-          className="shatter__piece"
+          className="glitch__slice"
           aria-hidden="true"
-          style={{ clipPath: s.clip, transformOrigin: s.o, "--dx": `${s.dx}em`, "--dy": `${s.dy}em`, "--r": `${s.r}deg` } as CSSProperties}
+          style={{ clipPath: `inset(${s.t}% -20% ${s.b}% -20%)`, "--x": `${s.x}em`, "--i": k } as CSSProperties}
         >
           {word}
         </span>
@@ -47,6 +63,7 @@ export function Loop() {
 
   return (
     <section className="band band--ink loop" id="experience" aria-labelledby="loop-title">
+      <GrainFilters />
       <div className="wrap">
         <h2 id="loop-title" className={reduce ? "title loop__title" : "sr"}>
           Not just a hackathon. An entire playground.
@@ -75,7 +92,7 @@ export function Loop() {
                   setActive(i);
                 }}
               >
-                {l.word === "Break" ? <Shatter word={l.word} broken={i === active} /> : <span className="loop__word">{l.word}</span>}
+                {l.word === "Break" ? <Glitch word={l.word} broken={i === active} /> : <span className="loop__word">{l.word}</span>}
                 <span className="loop__text">{l.text}</span>
               </button>
             </li>

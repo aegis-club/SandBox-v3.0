@@ -8,7 +8,6 @@ import { Close } from "./components/Close";
 import { Faq } from "./components/Faq";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { Journey } from "./components/Journey";
 import { LiveOps } from "./components/LiveOps";
 import { PalettePick } from "./components/PalettePick";
 import { Loop } from "./components/Loop";
@@ -41,7 +40,6 @@ export default function App() {
         <Loop />
         <Tape />
         <Territories />
-        <Journey />
         {showLive() && <LiveOps />}
         <Venue />
         <Archive />
