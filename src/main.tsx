@@ -3,10 +3,15 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/martian-mono/wght.css";
 import "./styles.css";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
+    {/* Vercel Web Analytics and Speed Insights: no cookies, no personal data. */}
+    <Analytics />
+    <SpeedInsights />
   </StrictMode>,
 );

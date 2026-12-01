@@ -6,6 +6,13 @@ import { expect, test, type Page } from "@playwright/test";
 
 const SECTIONS = ["top", "experience", "territories", "journey", "live", "rules", "archive", "venue", "faq", "sponsors", "register"];
 
+// Vercel serves its analytics scripts only on its own hosting, so the local
+// preview server stands in for them with empty scripts. Every other request
+// still has to succeed.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/_vercel/**", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+});
+
 function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
