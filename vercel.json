@@ -5,5 +5,11 @@
       "main": true,
       "**": false
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/hive/privacy",
+      "destination": "/hive/privacy.html"
+    }
+  ]
 }
