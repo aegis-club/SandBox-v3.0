@@ -118,6 +118,17 @@ test.describe("navigation", () => {
         await page.locator(`.nav a[href="#${id}"]`).click();
       }
       await expect(page.locator(`#${id}`), `${info.project.name}: #${id}`).toBeInViewport({ timeout: 5000 });
+      // The section starts right under the fixed header, not a header's height below it.
+      await expect
+        .poll(
+          () =>
+            page.evaluate((id) => {
+              const header = document.querySelector(".header")!.getBoundingClientRect().bottom;
+              return Math.abs(document.getElementById(id)!.getBoundingClientRect().top - header);
+            }, id),
+          { message: `${info.project.name}: #${id} lands under the header`, timeout: 5000 },
+        )
+        .toBeLessThan(4);
     }
   });
 });

@@ -16,6 +16,7 @@ import { Sponsors } from "./components/Sponsors";
 import { Tape } from "./components/Tape";
 import { Territories } from "./components/Territories";
 import { Venue } from "./components/Venue";
+import { setLenis } from "./scroll";
 
 /* The live board belongs to the event itself. Before hour zero it stays off
    the page; the team previews it with any ?preview link. */
@@ -24,8 +25,14 @@ const showLive = () => new URLSearchParams(window.location.search).has("preview"
 export default function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: { offset: -56 }, lerp: 0.11 });
-    return () => lenis.destroy();
+    // Anchor jumps clear the fixed header through CSS scroll-margin-top, which
+    // Lenis already honours; an extra offset here would stop 56px short.
+    const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.11 });
+    setLenis(lenis);
+    return () => {
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   return (

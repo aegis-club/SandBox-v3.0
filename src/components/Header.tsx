@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV } from "../data";
+import { goTo } from "../scroll";
 import { hplus, START, useClock } from "./Clock";
 import { Mark } from "./Mark";
 import { Wordmark } from "./Wordmark";
@@ -35,8 +36,17 @@ export function Header() {
   const { now, stage } = useClock();
   const active = useActive(IDS);
 
+  /* A menu link closes the menu first, then scrolls once the page is
+     unlocked; scrolling while locked lands short of the section. */
+  const pending = useRef<string | null>(null);
+
   useEffect(() => {
     document.documentElement.classList.toggle("is-locked", open);
+    if (!open && pending.current) {
+      const hash = pending.current;
+      pending.current = null;
+      requestAnimationFrame(() => goTo(hash));
+    }
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -101,7 +111,12 @@ export function Header() {
                   key={n.href}
                   href={n.href}
                   aria-current={active === n.href.slice(1) ? "location" : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    pending.current = n.href;
+                    setOpen(false);
+                  }}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.12 + i * 0.05, duration: 0.5, ease: EASE }}
