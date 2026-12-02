@@ -298,6 +298,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .loop__text { color: var(--on-ink-2); font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem); transition: color 0.35s; }
 .is-on .loop__word { font-stretch: 125%; letter-spacing: -0.01em; color: var(--y); -webkit-text-stroke-color: var(--y); }
+/* Break breaks, fast as lightning: slices jolt like a corrupted signal and the letters go grainy (from the dev2 design). */
+.grain-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.glitch { position: relative; display: inline-block; }
+.glitch__base { color: transparent; -webkit-text-stroke-color: transparent; }
+.glitch__slice { position: absolute; inset: 0; transition: transform 0.08s steps(2, end); }
+.glitch.is-broken .glitch__slice { transform: translateX(var(--x)); animation: glitch-jolt 0.18s steps(1, end) calc(var(--i) * 0.015s) both, glitch-grain 0.12s steps(1, end) 0.18s infinite; }
+.glitch.is-broken .glitch__slice:nth-child(4) { color: var(--paper); -webkit-text-stroke-color: var(--paper); }
+@keyframes glitch-jolt { 0% { transform: translateX(calc(var(--x) * -2.5)); } 30% { transform: translateX(calc(var(--x) * 3)); } 55% { transform: translateX(calc(var(--x) * -1.4)); } 80% { transform: translateX(calc(var(--x) * 1.8)); } 100% { transform: translateX(var(--x)); } }
+@keyframes glitch-grain { 0% { filter: url(#grain-0); } 33% { filter: url(#grain-1); } 66% { filter: url(#grain-2); } }
+@media (prefers-reduced-motion: reduce) { .glitch.is-broken .glitch__slice { animation: none; transform: none; } }
 .is-on .loop__text { color: var(--paper); }
 @media (min-width: 60rem) { .loop__list button { grid-template-columns: 1fr minmax(14rem, 20rem); } .loop__text { text-align: right; } }
 .pillars { display: grid; gap: 2rem; margin-top: clamp(3rem, 7vw, 6rem); }
@@ -735,3 +745,34 @@ html[data-palette]:not([data-palette="signal"]) .grid-field { --grid-a: 0.07; }
 .icons svg { width: 1.125rem; height: 1.125rem; fill: var(--glyph); transition: fill 0.25s; }
 @media (hover: hover) { .icons a:hover { background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--hover); } .icons a:hover svg { fill: var(--hover-glyph); } }
 .venue__contacts { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.35rem; }
+
+/* Archive strips scroll sideways on their own (Archive.tsx); snapping would fight the drift. */
+.film { scroll-snap-type: none; cursor: grab; }
+.film.is-dragging { cursor: grabbing; user-select: none; }
+.film img { -webkit-user-drag: none; user-select: none; }
+
+/* Footer, from the dev2 design: contact, links, credit line, and the wordmark trimmed by the page edge. */
+.close ::selection { background: var(--y); color: var(--ink); }
+.close__in { display: grid; gap: 1.5rem 3rem; padding-top: clamp(3rem, 6vw, 4.5rem); }
+.close__contact { display: grid; gap: 0.6rem; justify-items: start; align-content: start; }
+.close__k { font-size: 0.875rem; color: var(--on-ink-2); }
+.close__mail { display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; color: var(--paper); text-decoration: none; font-weight: 700; font-size: min(4.4vw, 1.125rem); white-space: nowrap; }
+.close__mail span { background: linear-gradient(currentColor, currentColor) left 100% / 100% 1px no-repeat; padding-bottom: 0.15em; }
+.close__side { display: grid; gap: 1rem; justify-items: start; }
+.close__nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.875rem; color: var(--on-ink-2); }
+.close__nav a { text-underline-offset: 0.25em; }
+.close__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem; border-top: 1.5px solid var(--ink-line); font-size: 0.8125rem; color: var(--on-ink-2); }
+.close__made { display: inline-flex; align-items: center; gap: 0.45em; }
+.close__made svg { width: 1.1em; height: auto; fill: var(--y); shape-rendering: crispEdges; }
+@media (min-width: 40rem) {
+  .close__in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .close__side { justify-items: end; }
+  .close__nav { justify-content: flex-end; }
+  .close__base { grid-column: 1 / -1; margin-top: 0.5rem; }
+}
+.close__mark { --strip-h: calc(100vw / 6.36); height: calc(var(--strip-h) * 0.62); overflow: hidden; }
+.close__mark .wm { height: var(--strip-h); width: 100vw; }
+@media (hover: hover) {
+  .close__mail:hover, .close__nav a:hover { color: var(--y); }
+  .close__mail:hover .arrow { transform: translateX(4px); }
+}

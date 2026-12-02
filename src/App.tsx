@@ -21,12 +21,20 @@ import { Tape } from "./components/Tape";
 import { Territories } from "./components/Territories";
 import { Venue } from "./components/Venue";
 import { EVENT_ANNOUNCED } from "./data";
+import { setLenis } from "./scroll";
 
 export default function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: { offset: -56 }, lerp: 0.11 });
-    return () => lenis.destroy();
+    // Anchor jumps clear the fixed header through CSS scroll-margin-top, which
+    // Lenis already honours; an extra offset here stopped 56px short and showed
+    // a slice of the section above.
+    const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.11 });
+    setLenis(lenis);
+    return () => {
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   return (

@@ -1,17 +1,15 @@
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, type CSSProperties } from "react";
 import { CONDUCT, EMAIL, NAV } from "../data";
 import { SocialRow } from "./SocialIcon";
-import { Strip } from "./Strip";
+import { Arrow } from "./Hero";
+import { Wordmark } from "./Wordmark";
 
 export function Close() {
   const ref = useRef<HTMLElement>(null);
   const stripsRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const seen = useInView(stripsRef, { once: true, amount: 0.5 });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const left = useTransform(scrollYProgress, [0, 1], ["-30vw", "0vw"]);
-  const right = useTransform(scrollYProgress, [0, 1], ["30vw", "0vw"]);
 
   return (
     <footer className="band band--ink close" ref={ref}>
@@ -33,25 +31,44 @@ export function Close() {
           </motion.span>
         </motion.p>
       </div>
-      <div className="strips strips--close" ref={stripsRef}>
-        <Strip tone="yellow" cap="V3.0" row={0} sealed={!seen && !reduce} x={reduce ? undefined : left} />
-        <Strip tone="paper" cap="2027" row={1} sealed={!seen && !reduce} x={reduce ? undefined : right} />
-      </div>
-      <div className="wrap foot">
-        <div>
+      {/* The dev2 footer: contact, links, a credit line, and the wordmark trimmed by the page edge. */}
+      <div className="wrap close__in">
+        <div className="close__contact">
+          <p className="close__k">Questions</p>
+          <a className="close__mail" href={`mailto:${EMAIL}`}>
+            <span>{EMAIL}</span>
+            <Arrow />
+          </a>
+        </div>
+        <div className="close__side">
           <SocialRow />
-          <p>Made with 💛 by Aegis</p>
+          <nav aria-label="Footer" className="close__nav">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href}>
+                {n.label}
+              </a>
+            ))}
+            <a href={CONDUCT}>Code of conduct</a>
+          </nav>
+        </div>
+        <div className="close__base">
+          <p className="close__made">
+            Made with
+            <svg viewBox="0 0 8 6" role="img" aria-label="love">
+              <path d="M1 0h2v1H1zM5 0h2v1H5zM0 1h8v2H0zM1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3z" />
+            </svg>
+            by Aegis
+          </p>
           <p>© Aegis, Department of Cyber Security, DSCE</p>
         </div>
-        <nav aria-label="Footer">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
-          ))}
-          <a href={CONDUCT}>Code of conduct</a>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </nav>
+      </div>
+      <div
+        ref={stripsRef}
+        className={`close__mark${seen || reduce ? "" : " is-sealed"}`}
+        style={{ "--fg": "var(--y)", "--bg": "var(--ink)" } as CSSProperties}
+        aria-hidden="true"
+      >
+        <Wordmark />
       </div>
     </footer>
   );

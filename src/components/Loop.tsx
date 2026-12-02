@@ -1,7 +1,52 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LOOP, PILLARS } from "../data";
 import { listParent, Rule } from "./Reveal";
+
+/* "Break" breaks. Five horizontal slices jolt sideways in hard steps, like a
+   corrupted signal, and the letters turn grainy: SVG noise roughens their
+   edges and punches speckled holes through them, flickering between three
+   seeds. When the word is not active it settles back, clean. */
+const SLICES = [
+  { t: 0, b: 78, x: -0.08 },
+  { t: 22, b: 60, x: 0.12 },
+  { t: 40, b: 42, x: -0.04 },
+  { t: 58, b: 22, x: 0.09 },
+  { t: 78, b: 0, x: -0.11 },
+];
+
+function GrainFilters() {
+  return (
+    <svg className="grain-defs" aria-hidden="true" focusable="false">
+      {[3, 11, 27].map((seed, k) => (
+        <filter key={seed} id={`grain-${k}`} x="-10%" y="-25%" width="120%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed={seed} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.25" result="speckle" />
+          <feComposite in="rough" in2="speckle" operator="in" />
+        </filter>
+      ))}
+    </svg>
+  );
+}
+
+function Glitch({ word, broken }: { word: string; broken: boolean }) {
+  return (
+    <span className={`loop__word glitch${broken ? " is-broken" : ""}`}>
+      <span className="glitch__base">{word}</span>
+      {SLICES.map((s, k) => (
+        <span
+          key={k}
+          className="glitch__slice"
+          aria-hidden="true"
+          style={{ clipPath: `inset(${s.t}% -20% ${s.b}% -20%)`, "--x": `${s.x}em`, "--i": k } as CSSProperties}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function Loop() {
   const ref = useRef<HTMLOListElement>(null);
@@ -18,6 +63,7 @@ export function Loop() {
 
   return (
     <section className="band band--ink loop" id="experience" aria-labelledby="loop-title">
+      <GrainFilters />
       <div className="wrap">
         <h2 id="loop-title" className={reduce ? "title loop__title" : "sr"}>
           Not just a hackathon. An entire playground.
@@ -46,7 +92,7 @@ export function Loop() {
                   setActive(i);
                 }}
               >
-                <span className="loop__word">{l.word}</span>
+                {l.word === "Break" ? <Glitch word={l.word} broken={i === active} /> : <span className="loop__word">{l.word}</span>}
                 <span className="loop__text">{l.text}</span>
               </button>
             </li>
