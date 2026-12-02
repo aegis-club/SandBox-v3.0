@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { TIERS } from "../data";
+import { EMAIL, TIERS } from "../data";
 import { listParent, Rule } from "./Reveal";
 import { StripTitle } from "./Strip";
 
@@ -39,7 +39,9 @@ export function Sponsors() {
             </li>
           ))}
         </motion.ul>
-        <p className="note">The sponsorship brochure and contact are announced soon.</p>
+        <p className="note">
+          To sponsor, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        </p>
       </div>
     </section>
   );

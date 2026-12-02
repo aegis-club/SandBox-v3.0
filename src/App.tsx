@@ -18,6 +18,7 @@ import { Sponsors } from "./components/Sponsors";
 import { Tape } from "./components/Tape";
 import { Territories } from "./components/Territories";
 import { Venue } from "./components/Venue";
+import { EVENT_ANNOUNCED } from "./data";
 
 export default function App() {
   useEffect(() => {
@@ -39,7 +40,8 @@ export default function App() {
         <Tape />
         <Territories />
         <Journey />
-        <LiveOps />
+        {/* The countdown and live board come back once the date is announced. */}
+        {EVENT_ANNOUNCED && <LiveOps />}
         <Rules />
         <Archive />
         <Venue />

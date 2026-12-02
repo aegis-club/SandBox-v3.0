@@ -12,21 +12,21 @@ export function Register() {
         <div>
           <p className="register__status">
             <i aria-hidden="true" />
-            Registration for 2027 is not open yet.
+            Registration dates are to be announced.
           </p>
           <p className="lead">
-            The form and the 2027 dates arrive together. Until then, three things are worth doing.
+            Anyone can register; entry to the sandbox is by invitation. Until the form opens, three things are worth doing.
           </p>
         </div>
         <div className="register__body">
           <ol className="prep">
             <li>
               <a href="#territories">Pick a territory</a>
-              <span>Eight zones are open. Read the briefings and choose where you want to operate.</span>
+              <span>Eight zones are sealed for now. They open one by one, so keep an eye on this page.</span>
             </li>
             <li>
               <b>Find your people</b>
-              <span>Bring a team, or come solo. Team finder opens with registration.</span>
+              <span>Teams of two to four. Start lining up your crew now.</span>
             </li>
             <li>
               <a href={MLH} target="_blank" rel="noreferrer">

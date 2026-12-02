@@ -1,6 +1,6 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { MLH, NAV } from "../data";
+import { EMAIL, MLH, NAV, SOCIALS } from "../data";
 import { Strip } from "./Strip";
 
 export function Close() {
@@ -47,6 +47,13 @@ export function Close() {
           <a href={MLH} target="_blank" rel="noreferrer">
             Code of conduct<span className="sr"> (opens in a new tab)</span>
           </a>
+          {SOCIALS.map((s) => (
+            <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
+              {s.label}
+              <span className="sr"> (opens in a new tab)</span>
+            </a>
+          ))}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </nav>
       </div>
     </footer>

@@ -4,7 +4,9 @@ import { expect, test, type Page } from "@playwright/test";
 /* Disaster checks on the real production build, in a real browser,
    on desktop, tablet, and phone sizes. */
 
-const SECTIONS = ["top", "experience", "territories", "journey", "live", "rules", "archive", "venue", "faq", "sponsors", "register"];
+import { EVENT_ANNOUNCED } from "../../src/data";
+// The live board is hidden until the event date is announced.
+const SECTIONS = ["top", "experience", "territories", "journey", ...(EVENT_ANNOUNCED ? ["live"] : []), "rules", "archive", "venue", "faq", "sponsors", "register"];
 
 // Vercel serves its analytics scripts only on its own hosting, so the local
 // preview server stands in for them with empty scripts. Every other request
@@ -90,6 +92,7 @@ test.describe("home page", () => {
   });
 
   test("switches the live board through every stage", async ({ page }) => {
+    test.skip(!EVENT_ANNOUNCED, "The live board is hidden until the event date is announced.");
     await page.goto("/");
     const group = page.getByRole("group", { name: "Preview the live board" });
     await group.scrollIntoViewIfNeeded();

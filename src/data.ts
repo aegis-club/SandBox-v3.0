@@ -1,9 +1,19 @@
 export const TBA = "To be announced";
 
+export const EMAIL = "aegis-cscyber@dayanandasagar.edu";
+export const SOCIALS = [
+  { label: "Instagram", href: "https://www.instagram.com/dsce_cscy/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/aegis-cs-cyber-dsce/" },
+];
+
+/* Flip to true once the date and start time are final: it brings back the
+   countdown, the Live section, and its menu link. Set EVENT.start too. */
+export const EVENT_ANNOUNCED = false;
+
 export const NAV = [
   { href: "#territories", label: "Territories" },
   { href: "#journey", label: "Journey" },
-  { href: "#live", label: "Live" },
+  ...(EVENT_ANNOUNCED ? [{ href: "#live", label: "Live" }] : []),
   { href: "#archive", label: "Archive" },
   { href: "#venue", label: "Venue" },
   { href: "#faq", label: "FAQ" },
@@ -18,20 +28,20 @@ export const LOOP = [
 ];
 
 export const PILLARS = [
-  { name: "Collaborate", text: "Bring a team or find one here. Team finder matches solo entrants by skill and track." },
-  { name: "Explore", text: "Choose one of eight security territories, from incident response to Web3." },
+  { name: "Collaborate", text: "Bring a crew of two to four. Every seat in the sandbox belongs to a team." },
+  { name: "Explore", text: "Eight security territories are sealed for now. They open soon, one by one." },
   { name: "Create", text: "Ship a working prototype in 24 hours, then present it to mentors and judges." },
 ];
 
 export const ZONES = [
-  { name: "Threat detection and incident response", short: "Threat detection", body: "Spot intrusions early, triage the alerts that matter and coordinate the response before damage spreads.", tags: ["SIEM and log analytics", "Anomaly detection", "Automated playbooks"] },
-  { name: "AI security copilot", short: "AI security copilot", body: "Build assistants that help analysts investigate faster, without leaking what they see.", tags: ["Alert summaries", "Prompt-injection guardrails", "Analyst-in-the-loop review"] },
-  { name: "Application security", short: "Application security", body: "Find and fix flaws before attackers do, from the pull request to production.", tags: ["Static and dynamic analysis", "Dependency risk", "Secure defaults"] },
-  { name: "Web3 security", short: "Web3 security", body: "Harden smart contracts, wallets and the bridges between chains.", tags: ["Contract auditing", "Transaction monitoring", "Wallet safety"] },
-  { name: "Data privacy and protection", short: "Data privacy", body: "Keep personal data minimal, encrypted and accountable, from collection to deletion.", tags: ["Consent and minimisation", "Encryption and key management", "Anonymisation"] },
-  { name: "Gamification in cybersecurity", short: "Gamification", body: "Teach security through play, with challenges, simulations and capture-the-flag rounds.", tags: ["CTF platforms", "Phishing simulations", "Awareness games"] },
-  { name: "Dark web monitoring", short: "Dark web monitoring", body: "Track leaked credentials and threat chatter before they turn into incidents.", tags: ["Leak detection", "Threat intelligence feeds", "Ethical crawling"] },
-  { name: "Open innovation", short: "Open innovation", body: "A security idea that fits no other zone belongs here.", tags: ["Hardware and IoT", "Policy tooling", "Anything defensible"] },
+  { name: "Territory 01: sealed", short: "Sealed 01 · ?", body: "Something is listening on a port nobody opened. We are not saying which one yet.", tags: ["Classified", "Under lock", "Coming soon"] },
+  { name: "Territory 02: sealed", short: "Sealed 02 · ?", body: "This briefing failed its own security review. A redacted copy arrives soon.", tags: ["Redacted", "Under review", "Coming soon"] },
+  { name: "Territory 03: sealed", short: "Sealed 03 · ?", body: "Our threat model for this track includes you reading this too early.", tags: ["Need to know", "Encrypted", "Coming soon"] },
+  { name: "Territory 04: sealed", short: "Sealed 04 · ?", body: "The key to this door is split across three organisers. Two are asleep.", tags: ["Split key", "Pending", "Coming soon"] },
+  { name: "Territory 05: sealed", short: "Sealed 05 · ?", body: "Rate-limited. Try again later. Later is soon, we promise.", tags: ["429", "Hold tight", "Coming soon"] },
+  { name: "Territory 06: sealed", short: "Sealed 06 · ?", body: "We hashed the name of this track. Salting it took longer than planned.", tags: ["Hashed", "Salted", "Coming soon"] },
+  { name: "Territory 07: sealed", short: "Sealed 07 · ?", body: "This zone is still in the sandbox. Ironically, so are we.", tags: ["Sandboxed", "Contained", "Coming soon"] },
+  { name: "Territory 08: sealed", short: "Sealed 08 · ?", body: "Access denied. Your clearance level updates when the tracks go live.", tags: ["403", "Clearance pending", "Coming soon"] },
 ];
 
 export const JOURNEY = [
@@ -68,31 +78,35 @@ export const JOURNEY = [
 ];
 
 export const RULES = [
-  { name: "Respect everyone", text: "No harassment, in person or online. Treat every person on the floor as a teammate." },
-  { name: "Hack responsibly", text: "Attack only the targets you are given. Anything outside the sandbox stays off limits." },
-  { name: "Protect privacy", text: "Use test data. Never collect, share or publish anyone's personal information." },
-  { name: "Speak up", text: "If something feels wrong, tell an organiser. Reports stay confidential." },
+  { name: "Respect everyone", text: "No harassment or discrimination, in person or online. Treat every person on the floor, and in every chat, as a teammate." },
+  { name: "Hack responsibly", text: "Attack only the targets you are given. Anything outside the sandbox, including the venue's network, stays off limits." },
+  { name: "Protect privacy", text: "Use test data. Never collect, share or publish anyone's personal information, photos or credentials without consent." },
+  { name: "Speak up", text: "If something feels wrong, tell an organiser or email the organising team. Reports stay confidential, and we act on them." },
 ];
 
 export const FAQ: { q: string; a: string | null }[] = [
-  { q: "What is SandBox?", a: "SandBox is a 24-hour cybersecurity hackathon organised by Aegis at Dayananda Sagar College of Engineering, Bengaluru. Version 3.0 is the third edition." },
-  { q: "Who can participate?", a: "Students who design, build or break software can apply. Full eligibility rules are announced with registration." },
-  { q: "How do I register?", a: "Fill in the registration form on this page once it opens. The organisers announce the selected teams before hour zero." },
-  { q: "Is the hackathon in person?", a: "Yes. SandBox runs on campus at Dayananda Sagar College of Engineering, Bengaluru." },
-  { q: "What is the maximum team size?", a: null },
-  { q: "Is there a registration fee?", a: null },
-  { q: "Can I participate without a team?", a: "Yes. Team finder opens with registration and matches solo entrants by skill and track. Your phone number and email stay private." },
-  { q: "What should I bring?", a: "Bring a laptop, its charger and your college ID. Pack anything else you need for 24 hours on campus." },
-  { q: "Are food, accommodation and Wi-Fi provided?", a: null },
-  { q: "How are teams selected?", a: null },
-  { q: "How do I report an incident?", a: "Tell an organiser on the floor. Every report goes to the organising team and stays confidential. The incident contact is announced with registration." },
+  { q: "What is SandBox?", a: "SandBox is a 24-hour cybersecurity hackathon organised by Aegis, the CS (Cyber Security) club of Dayananda Sagar College of Engineering, Bengaluru. Version 3.0 is the third edition." },
+  { q: "Who can participate?", a: "Anyone pursuing an undergraduate, postgraduate or doctoral degree, and working professionals." },
+  { q: "How do I register?", a: "Registration dates are to be announced. The link goes up on this page the day it opens, and Aegis announces it on Instagram and LinkedIn." },
+  { q: "How are teams selected?", a: "Everyone is free to register. Entry to the sandbox is by invitation: we evaluate every team's proposal closely and invite the strongest ones." },
+  { q: "What is the team size?", a: "Two to four members." },
+  { q: "Can I participate without a team?", a: "No lone wolves. Bring a duo, a trio or a full crew of four." },
+  { q: "Is there a registration fee?", a: "Yes: ₹0. We tried charging, but our payment system failed its own threat model. So it is free." },
+  { q: "Are food, stay and Wi-Fi provided?", a: "All on the house, courtesy of Aegis. Carry a mobile hotspot as a backup, just in case." },
+  { q: "Is the hackathon in person?", a: "Yes. SandBox runs on campus at Dayananda Sagar College of Engineering, Bengaluru. The exact venue on campus is to be announced." },
+  { q: "What should I bring?", a: "Bring a laptop, its charger and your college or company ID. Pack anything else you need for 24 hours on campus." },
+  { q: "What does Open Innovation mean?", a: "A cybersecurity project that fits no other track. Projects that are not about security are not considered." },
+  { q: "Is there a code of conduct?", a: "Yes. Every participant agrees to it when they register. It keeps the sandbox respectful, safe and fair for everyone." },
+  { q: "How do I report an incident?", a: "Tell an organiser on the floor, or write to Keshav Lath at aegis-cscyber@dayanandasagar.edu. Every report stays confidential." },
 ];
 
 export const TIERS = [
-  { name: "Title", text: "Names the edition and opens the ceremony.", slots: 1 },
+  { name: "Diamond", text: "Names the edition and opens the ceremony.", slots: 1 },
   { name: "Platinum", text: "Headline partners with a territory of their own.", slots: 2 },
-  { name: "Gold", text: "Partners who equip builders with tools and credits.", slots: 3 },
-  { name: "Community", text: "Clubs and communities who bring people and mentors.", slots: 4 },
+  { name: "Gold", text: "Partners who equip builders with tools, credits and prizes.", slots: 2 },
+  { name: "Silver", text: "Partners who keep the floor fed, powered and online.", slots: 3 },
+  { name: "Bronze", text: "Partners who bring swag, mentors and goodwill.", slots: 3 },
+  { name: "Track", text: "Partners who set and judge one territory's challenge.", slots: 2 },
 ];
 
 export const TAPE = [
@@ -118,10 +132,12 @@ export const DIRECTIONS =
    Everything below is placeholder content. Replace it with real details
    before launch. The site labels each sample block as a sample. */
 
+/* The start below is a placeholder: the date is to be announced. The
+   countdown and Live section stay hidden until EVENT_ANNOUNCED is true. */
 export const EVENT = {
   start: "2027-03-13T09:00:00+05:30",
   hours: 24,
-  sample: true,
+  sample: !EVENT_ANNOUNCED,
 };
 
 export const LIVE_PHASES = [
@@ -148,24 +164,24 @@ export const EDITIONS = [
   {
     n: "01",
     name: "SandBox v1.0",
-    year: "Year to be confirmed",
-    line: "The first edition. One room, one night, one question: what breaks first?",
+    year: "March 2025",
+    line: "Where it started. Twenty-four hours, eight themes, and dedicated tracks from Polygon, ETHIndia and Aptos.",
     stats: [
-      { k: "Teams", v: "40" },
-      { k: "Hours", v: "24" },
-      { k: "Tracks", v: "05" },
+      { k: "Applied", v: "1,190+" },
+      { k: "Selected", v: "70+" },
+      { k: "Prize pool", v: "₹95K+" },
     ],
     frames: ["Opening ceremony", "Hour zero", "Mentor rounds", "Midnight build", "Final demos", "Winners"],
   },
   {
     n: "02",
     name: "SandBox v2.0",
-    year: "2026",
-    line: "The second edition grew the floor, the tracks and the number of things broken on purpose.",
+    year: "March 2026",
+    line: "Went national. Applications from across India, eight themes, and a new AI Security Copilot track.",
     stats: [
-      { k: "Teams", v: "75" },
-      { k: "Hours", v: "24" },
-      { k: "Tracks", v: "08" },
+      { k: "Applied", v: "1,540+" },
+      { k: "Selected", v: "80+" },
+      { k: "Prize pool", v: "₹65K+" },
     ],
     frames: ["Registration desk", "Team huddle", "Sponsor booths", "3 a.m. debugging", "Judging panel", "Closing ceremony"],
   },

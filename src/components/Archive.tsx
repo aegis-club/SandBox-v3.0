@@ -66,7 +66,7 @@ export function Archive() {
       </StripTitle>
       <div className="wrap">
         <div className="head head--lead">
-          <p className="lead">Two editions came before this one. Every photo and figure here is a placeholder until the real ones arrive.</p>
+          <p className="lead">Two editions came before this one. The figures are real; the photos arrive soon.</p>
         </div>
       </div>
       {EDITIONS.map((e, i) => (
@@ -87,7 +87,6 @@ export function Archive() {
                   </div>
                 ))}
               </dl>
-              <p className="edition-row__sample">Sample figures</p>
             </div>
           </div>
           <Film frames={e.frames} edition={e.name} dir={i % 2 ? -1 : 1} />

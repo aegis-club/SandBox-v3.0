@@ -101,8 +101,8 @@ describe("other sections", () => {
     expect(FAQ.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("has the four sponsor tiers in order with at least one slot each", () => {
-    expect(TIERS.map((t) => t.name)).toEqual(["Title", "Platinum", "Gold", "Community"]);
+  it("has the sponsor tiers in order with at least one slot each", () => {
+    expect(TIERS.map((t) => t.name)).toEqual(["Diamond", "Platinum", "Gold", "Silver", "Bronze", "Track"]);
     for (const t of TIERS) expect(t.slots).toBeGreaterThan(0);
   });
 
