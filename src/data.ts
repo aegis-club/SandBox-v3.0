@@ -100,13 +100,15 @@ export const FAQ: { q: string; a: string | null }[] = [
   { q: "How do I report an incident?", a: "Tell an organiser on the floor, or write to Keshav Lath at aegis-cscyber@dayanandasagar.edu. Every report stays confidential." },
 ];
 
+/* Tiers from the SandBox sponsor brochure. Prices stay in the brochure, not on the site. */
 export const TIERS = [
-  { name: "Diamond", text: "Names the edition and opens the ceremony.", slots: 1 },
-  { name: "Platinum", text: "Headline partners with a territory of their own.", slots: 2 },
-  { name: "Gold", text: "Partners who equip builders with tools, credits and prizes.", slots: 2 },
-  { name: "Silver", text: "Partners who keep the floor fed, powered and online.", slots: 3 },
-  { name: "Bronze", text: "Partners who bring swag, mentors and goodwill.", slots: 3 },
-  { name: "Track", text: "Partners who set and judge one territory's challenge.", slots: 2 },
+  { name: "Title", text: "Opening speech, a 30-minute product webinar, judging seats, and logo position one everywhere.", slots: 1 },
+  { name: "Diamond", text: "A 15-minute product webinar, judging or mentoring, and logo position two everywhere.", slots: 1 },
+  { name: "Platinum", text: "An email blast to participants, judging or mentoring, and your logo on posters and certificates.", slots: 2 },
+  { name: "Gold", text: "Your logo on posters, certificates, the website, social media and banners.", slots: 2 },
+  { name: "Silver", text: "Your logo on the brochure, website, social media and physical banners.", slots: 3 },
+  { name: "Track", text: "Set a territory's challenge, with Silver perks. Custom tracks welcome.", slots: 2 },
+  { name: "Food", text: "Feed the floor: breakfast, lunch, dinner or snacks, with your logo on every serving.", slots: 4 },
 ];
 
 export const TAPE = [
@@ -160,7 +162,17 @@ export const ANNOUNCEMENTS = [
   { at: 23, text: "One hour left. Push your final build." },
 ];
 
-export const EDITIONS = [
+/* One archive photo, served from Cloudinary. w and h are its shape, so it is never cropped. */
+export type Frame = { cap: string; alt: string; src: string; w: number; h: number; pos?: string };
+export const CLOUDINARY = "https://res.cloudinary.com/dyiohvauq/image/upload";
+export const cld = (src: string, w: number) => `${CLOUDINARY}/c_limit,w_${w},q_auto/${src}`;
+
+
+const v1 = (n: string, cap: string, alt: string, w = 3, h = 2): Frame => ({ cap, alt, src: `v1/sandbox-v3/v1/v1-${n}.webp`, w, h });
+const v2 = (n: string, cap: string, alt: string, w = 16, h = 9): Frame => ({ cap, alt, src: `v1/sandbox-v3/v2/v2-${n}.webp`, w, h });
+const v2site = (path: string, cap: string, alt: string, w: number, h: number): Frame => ({ cap, alt, src: path, w, h });
+
+export const EDITIONS: { n: string; name: string; year: string; line: string; stats: { k: string; v: string }[]; frames: Frame[] }[] = [
   {
     n: "01",
     name: "SandBox v1.0",
@@ -171,7 +183,28 @@ export const EDITIONS = [
       { k: "Selected", v: "70+" },
       { k: "Prize pool", v: "₹95K+" },
     ],
-    frames: ["Opening ceremony", "Hour zero", "Mentor rounds", "Midnight build", "Final demos", "Winners"],
+    frames: [
+      v2site("v1769334592/13/part_2/img_5045.webp", "Full house", "A packed auditorium listening to a speaker at the podium", 3, 4),
+      v1("12", "Lighting the lamp", "Guests light the ceremonial lamp beside a garlanded portrait", 16, 9),
+      v1("02", "Opening address", "A speaker addresses the room from the podium", 16, 9),
+      v1("08", "On stage", "A speaker at the podium with guests seated on stage"),
+      { ...v1("13", "The SandBox wall", "Two organisers beside the yellow SANDBOX letters and sponsor wall", 3, 4), pos: "50% 80%" },
+      v2site("v1769334612/13/part_2/img_5078.webp", "The whole lab", "A wide view of the lab with teams at their desks", 16, 9),
+      v2site("v1769334601/13/part_2/img_5071.webp", "Hands on keys", "Close-up of a participant typing code on a laptop", 3, 4),
+      v1("10", "Heads down", "Teams coding on laptops around a crowded table"),
+      v1("06", "Late build", "A participant codes in the dark next to energy drinks"),
+      v2site("v1769334648/13/part_2/img_5101.webp", "Group debug", "A team gathers around one laptop to debug", 4, 3),
+      v1("05", "Floor walk", "Mentors walk the lab and talk with a team"),
+      v2site("v1769334674/13/part_2/img_5127.webp", "Mentor huddle", "A mentor huddles with participants at a desk", 3, 4),
+      v1("07", "Team check-in", "A team explains their work to a mentor"),
+      v1("01", "Mentor rounds", "Mentors stop at a team's desk to review progress"),
+      v1("09", "Pitch at the desk", "A participant pitches to judges seated at a desk"),
+      v2site("v1769334607/13/part_2/img_5074.webp", "Mid-morning", "Participants coding at lab desks", 9, 16),
+      v2site("v1769334622/13/part_2/img_5098.webp", "At the bench", "A team stands at their desk in the lab", 3, 4),
+      v1("11", "Food line", "Participants serve themselves at the food counter", 16, 9),
+      v1("03", "Trophy", "A winner receives a trophy"),
+      v1("04", "The winning cheque", "The winning team holds the prize cheque on stage"),
+    ],
   },
   {
     n: "02",
@@ -183,6 +216,25 @@ export const EDITIONS = [
       { k: "Selected", v: "80+" },
       { k: "Prize pool", v: "₹65K+" },
     ],
-    frames: ["Registration desk", "Team huddle", "Sponsor booths", "3 a.m. debugging", "Judging panel", "Closing ceremony"],
+    frames: [
+      v2("07", "Hour zero", "Participants seated in the auditorium for the opening", 3, 2),
+      v2("21", "Full hall", "A packed auditorium of participants"),
+      v2("13", "Opening talk", "A speaker addresses the full auditorium"),
+      v2("12", "On stage", "Guests on stage beneath the SandBox v2.0 screen"),
+      v2("22", "From the podium", "A student organiser speaks from the podium"),
+      v2("14", "SandBox v2.0", "Faculty and guests beside the SandBox v2.0 letters"),
+      v2("08", "The lab, full", "A wide view of the lab with teams at their monitors", 3, 2),
+      v2("09", "Settling in", "Teams settle in at the lab desks", 3, 2),
+      v2("06", "Ready to build", "Participants smile at the camera from their desks", 3, 2),
+      v2("01", "Team at work", "A team works together at a desk"),
+      v2("02", "Mentor talk", "A group of participants talks with a mentor"),
+      v2("03", "Whiteboard plan", "A team talks through their plan by a whiteboard", 20, 13),
+      v2("10", "Show and tell", "Participants show their work on a laptop", 3, 2),
+      v2("15", "Judging rounds", "Judges question a team at their desk"),
+      v2("20", "Demo time", "Judges and mentors watch a team demo"),
+      v2("17", "Trophy", "A participant receives a trophy from a faculty member", 9, 16),
+      v2("19", "Hackathon winners", "The winning team holds the hackathon winner cheque"),
+      v2("16", "All the winners", "Every prize-winning team together on stage"),
+    ],
   },
 ];

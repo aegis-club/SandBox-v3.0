@@ -724,3 +724,7 @@ html[data-palette]:not([data-palette="signal"]) .grid-field { --grid-a: 0.07; }
   .palette-pick__label { display: none; }
   .palette-pick__now { display: block; flex-basis: 100%; padding: 0.15rem 0.4rem 0.25rem; font-weight: 800; font-stretch: 112%; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
 }
+
+/* Archive photos fill the frame without cropping: the frame's own colour shows around tall or wide shots. */
+.frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.frame__no { z-index: 1; }

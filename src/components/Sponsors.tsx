@@ -40,7 +40,8 @@ export function Sponsors() {
           ))}
         </motion.ul>
         <p className="note">
-          To sponsor, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+          We also welcome in-kind sponsors for merchandise, and tailored packages. For the sponsor brochure, write to{" "}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
       </div>
     </section>

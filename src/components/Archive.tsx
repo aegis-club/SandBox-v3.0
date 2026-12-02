@@ -1,13 +1,13 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { EDITIONS } from "../data";
+import { cld, EDITIONS, type Frame } from "../data";
 import { StripTitle } from "./Strip";
 
 const WIDE = "(min-width: 60rem) and (hover: hover)";
 
 /* A film strip of photo frames. On wide screens scroll moves the film.
    On phones the film scrolls sideways under the thumb. */
-function Film({ frames, edition, dir }: { frames: string[]; edition: string; dir: 1 | -1 }) {
+function Film({ frames, edition, dir }: { frames: Frame[]; edition: string; dir: 1 | -1 }) {
   const ref = useRef<HTMLDivElement>(null);
   const run = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
@@ -41,16 +41,23 @@ function Film({ frames, edition, dir }: { frames: string[]; edition: string; dir
     >
       <motion.ol className="film__run" ref={run} style={wide ? { x } : undefined}>
         {frames.map((f, i) => (
-          <li key={f} className="frame">
-            <div className="frame__ph" role="img" aria-label={`Photo placeholder: ${f}`}>
+          <li key={f.src} className="frame">
+            {/* The whole photo shows inside the frame, never cropped. */}
+            <div className="frame__ph">
+              <img
+                className="frame__img"
+                src={cld(f.src, 800)}
+                srcSet={`${cld(f.src, 400)} 400w, ${cld(f.src, 800)} 800w`}
+                sizes="(min-width: 40rem) 25rem, 78vw"
+                alt={f.alt}
+                width={f.w * 100}
+                height={f.h * 100}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="frame__no">{String(i + 1).padStart(2, "0")}</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <rect width="20" height="20" />
-                <ellipse cx="10" cy="10" rx="3.2" ry="6.4" transform="rotate(32 10 10)" />
-              </svg>
-              <span className="frame__tag">Photo placeholder</span>
             </div>
-            <p className="frame__cap">{f}</p>
+            <p className="frame__cap">{f.cap}</p>
           </li>
         ))}
       </motion.ol>
@@ -66,7 +73,7 @@ export function Archive() {
       </StripTitle>
       <div className="wrap">
         <div className="head head--lead">
-          <p className="lead">Two editions came before this one. The figures are real; the photos arrive soon.</p>
+          <p className="lead">Two editions came before this one. Real numbers, and real photos from the floor.</p>
         </div>
       </div>
       {EDITIONS.map((e, i) => (
