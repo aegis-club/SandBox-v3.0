@@ -133,6 +133,58 @@ test.describe("navigation", () => {
   });
 });
 
+test.describe("archive photos", () => {
+  test("hovering with a mouse holds the strip and lifts the photo", async ({ page }, info) => {
+    test.skip(!!info.project.use.hasTouch, "mouse only");
+    await page.goto("/");
+    const film = page.locator("#archive .film").first();
+    await film.scrollIntoViewIfNeeded();
+    const state = () => film.locator(".film__run").evaluate((el) => getComputedStyle(el).animationPlayState);
+    await expect.poll(state).toBe("running");
+    const box = (await film.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await expect.poll(state).toBe("paused");
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 60);
+    await expect.poll(state).toBe("running");
+  });
+
+  test("a tapped photo lifts and holds the strip, then lets it run again", async ({ page }, info) => {
+    test.skip(!info.project.use.hasTouch, "touch screens only");
+    await page.goto("/");
+    const film = page.locator("#archive .film").first();
+    await film.scrollIntoViewIfNeeded();
+    const state = () => film.locator(".film__run").evaluate((el) => getComputedStyle(el).animationPlayState);
+    await expect.poll(state).toBe("running");
+
+    // The middle of the photo nearest the centre of the screen.
+    const photo = () =>
+      film.evaluate((f) => {
+        const mid = innerWidth / 2;
+        const r = [...f.querySelectorAll(".frame__media")]
+          .map((m) => m.getBoundingClientRect())
+          .sort((a, b) => Math.abs(a.x + a.width / 2 - mid) - Math.abs(b.x + b.width / 2 - mid))[0];
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+
+    let p = await photo();
+    await page.touchscreen.tap(p.x, p.y);
+    await expect(film.locator(".frame.is-picked")).toHaveCount(1);
+    await expect.poll(state).toBe("paused");
+
+    // Tapping the empty band just below the strip lets it run on.
+    const strip = (await film.boundingBox())!;
+    await page.touchscreen.tap(strip.x + strip.width / 2, strip.y + strip.height + 16);
+    await expect(film.locator(".frame.is-picked")).toHaveCount(0);
+    await expect.poll(state).toBe("running");
+
+    // So does waiting.
+    p = await photo();
+    await page.touchscreen.tap(p.x, p.y);
+    await expect.poll(state).toBe("paused");
+    await expect.poll(state, { timeout: 7000 }).toBe("running");
+  });
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 

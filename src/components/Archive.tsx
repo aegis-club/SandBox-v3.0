@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { cld, EDITIONS, type Frame } from "../data";
 import { Title } from "./Reveal";
 
@@ -7,8 +7,10 @@ export const FRAME_STYLES = ["print", "polaroid", "slide", "tape", "viewfinder"]
 export type FrameStyle = (typeof FRAME_STYLES)[number];
 const SITE_FRAME: FrameStyle = "print";
 
-/* A film strip that runs on its own. Hovering (or focusing) the strip stops
-   it, and the photo under the pointer steps forward. Every frame is the same
+/* A film strip that runs on its own. With a mouse, hovering stops it and the
+   photo under the pointer steps forward. On touch screens, tapping a photo
+   does the same; tapping it again, tapping anywhere else, or waiting a few
+   seconds lets the strip run on. Keyboard focus stops it too. Every frame is the same
    4:3 size; tall photos are cropped toward the top to keep faces in. The run
    is drawn twice so the loop is seamless; the copy is hidden from assistive
    tech. With reduced motion the strip is a plain sideways scroller. */
@@ -26,10 +28,38 @@ export function Film({ frames, label, dir = 1, look = SITE_FRAME }: { frames: Fr
     return () => io.disconnect();
   }, []);
 
+  // Touch: the tapped photo (by index in the doubled run), held for a while.
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => {
+    if (picked === null) return;
+    const release = (e: PointerEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest(".frame.is-picked")) setPicked(null);
+    };
+    const t = window.setTimeout(() => setPicked(null), 4000);
+    document.addEventListener("pointerdown", release);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener("pointerdown", release);
+    };
+  }, [picked]);
+
+  const tap = (i: number) => (e: ReactPointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    setPicked((p) => (p === i ? null : i));
+  };
+
+  // Mouse hover, tracked from real mouse events: CSS :hover sticks after a tap.
+  const [hover, setHover] = useState(false);
+  const mouse = (on: boolean) => (e: ReactPointerEvent) => {
+    if (e.pointerType === "mouse") setHover(on);
+  };
+
   return (
     <div
       ref={ref}
-      className={`film film--${look}${dir === -1 ? " film--rev" : ""}${seen ? "" : " is-off"}`}
+      className={`film film--${look}${dir === -1 ? " film--rev" : ""}${seen ? "" : " is-off"}${picked === null ? "" : " is-held"}${hover ? " is-hover" : ""}`}
+      onPointerEnter={mouse(true)}
+      onPointerLeave={mouse(false)}
       role="region"
       aria-label={label}
       tabIndex={0}
@@ -39,7 +69,12 @@ export function Film({ frames, label, dir = 1, look = SITE_FRAME }: { frames: Fr
           const copy = i >= frames.length;
           const tall = (f.h ?? 0) > (f.w ?? 0);
           return (
-            <li key={i} className={`frame${copy ? " frame--copy" : ""}`} aria-hidden={copy || undefined}>
+            <li
+              key={i}
+              className={`frame${copy ? " frame--copy" : ""}${picked === i ? " is-picked" : ""}`}
+              aria-hidden={copy || undefined}
+              onPointerUp={tap(i)}
+            >
               <div className={`frame__media${tall ? " frame__media--tall" : ""}`}>
                 {f.src && (
                   <img
