@@ -127,6 +127,9 @@ test.describe("navigation", () => {
         await page.locator(`.nav a[href="#${id}"]`).click();
       }
       await expect(page.locator(`#${id}`), `${info.project.name}: #${id}`).toBeInViewport({ timeout: 5000 });
+      // The section starts right under the fixed header, with no slice of the section above.
+      const header = await page.locator("header.header").evaluate((h) => h.getBoundingClientRect().bottom);
+      await expect.poll(() => page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThanOrEqual(Math.round(header) + 2);
     }
   });
 });
