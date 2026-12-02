@@ -101,16 +101,22 @@ describe("other sections", () => {
     expect(FAQ.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("has the four sponsor tiers in order with at least one slot each", () => {
-    expect(TIERS.map((t) => t.name)).toEqual(["Title", "Platinum", "Gold", "Community"]);
+  it("has the sponsor tiers in order with at least one slot each", () => {
+    expect(TIERS.map((t) => t.name)).toEqual(["Title", "Diamond", "Platinum", "Gold", "Silver", "Track", "Food"]);
     for (const t of TIERS) expect(t.slots).toBeGreaterThan(0);
   });
 
-  it("has two past editions with six frames each and unique frame captions", () => {
+  it("has two past editions, each with at least six photos, unique captions and photos, and alt text", () => {
     expect(EDITIONS.map((e) => e.name)).toEqual(["SandBox v1.0", "SandBox v2.0"]);
     for (const e of EDITIONS) {
-      expect(e.frames).toHaveLength(6);
-      expect(new Set(e.frames).size).toBe(6);
+      expect(e.frames.length).toBeGreaterThanOrEqual(6);
+      expect(new Set(e.frames.map((f) => f.cap)).size).toBe(e.frames.length);
+      expect(new Set(e.frames.map((f) => f.src)).size).toBe(e.frames.length);
+      for (const f of e.frames) {
+        expect(f.alt.trim()).not.toBe("");
+        expect(f.w).toBeGreaterThan(0);
+        expect(f.h).toBeGreaterThan(0);
+      }
     }
   });
 

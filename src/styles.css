@@ -724,3 +724,14 @@ html[data-palette]:not([data-palette="signal"]) .grid-field { --grid-a: 0.07; }
   .palette-pick__label { display: none; }
   .palette-pick__now { display: block; flex-basis: 100%; padding: 0.15rem 0.4rem 0.25rem; font-weight: 800; font-stretch: 112%; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
 }
+
+/* Archive photos fill the frame without cropping: the frame's own colour shows around tall or wide shots. */
+.frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.frame__no { z-index: 1; }
+
+/* Footer social logos (Instagram, LinkedIn), from the design branch. */
+.icons { display: flex; gap: 0.5rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.icons a { --ring: var(--ink-line); --glyph: var(--paper); --hover: var(--y); --hover-glyph: var(--ink); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; box-shadow: inset 0 0 0 1.5px var(--ring); transition: background-color 0.25s, box-shadow 0.25s; }
+.icons svg { width: 1.125rem; height: 1.125rem; fill: var(--glyph); transition: fill 0.25s; }
+@media (hover: hover) { .icons a:hover { background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--hover); } .icons a:hover svg { fill: var(--hover-glyph); } }
+.venue__contacts { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.35rem; }

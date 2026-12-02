@@ -10,7 +10,9 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
 import { LiveOps } from "./components/LiveOps";
-import { PalettePick } from "./components/PalettePick";
+// The theme is locked to Signal (the default colours in styles.css), so the
+// palette picker is switched off. Uncomment these two lines to bring it back.
+// import { PalettePick } from "./components/PalettePick";
 import { Loop } from "./components/Loop";
 import { Register } from "./components/Register";
 import { Rules } from "./components/Rules";
@@ -18,6 +20,7 @@ import { Sponsors } from "./components/Sponsors";
 import { Tape } from "./components/Tape";
 import { Territories } from "./components/Territories";
 import { Venue } from "./components/Venue";
+import { EVENT_ANNOUNCED } from "./data";
 
 export default function App() {
   useEffect(() => {
@@ -39,7 +42,8 @@ export default function App() {
         <Tape />
         <Territories />
         <Journey />
-        <LiveOps />
+        {/* The countdown and live board come back once the date is announced. */}
+        {EVENT_ANNOUNCED && <LiveOps />}
         <Rules />
         <Archive />
         <Venue />
@@ -48,7 +52,7 @@ export default function App() {
         <Register />
       </main>
       <Close />
-      <PalettePick />
+      {/* <PalettePick /> */}
       </ClockProvider>
     </MotionConfig>
   );

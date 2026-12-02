@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { NAV } from "../data";
+import { EVENT_ANNOUNCED, NAV } from "../data";
 import { hplus, START, useClock } from "./Clock";
 import { Mark } from "./Mark";
 import { Wordmark } from "./Wordmark";
@@ -33,7 +33,7 @@ export function Header() {
           ))}
         </nav>
         <AnimatePresence>
-          {stage === "live" && (
+          {EVENT_ANNOUNCED && stage === "live" && (
             <motion.a
               className="live-chip"
               href="#live"

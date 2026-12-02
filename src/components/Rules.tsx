@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { MLH, RULES } from "../data";
+import { CONDUCT, RULES } from "../data";
 import { Arrow } from "./Hero";
 import { listParent, Rule, Title } from "./Reveal";
 
@@ -11,7 +11,7 @@ export function Rules() {
         <div className="head">
           <Title id="rules-title" from="bottom">Rules of the playground.</Title>
           <p className="lead">
-            SandBox follows the MLH Code of Conduct. It covers participants, organisers, volunteers, sponsors,
+            SandBox has a code of conduct, based on the MLH Code of Conduct. It covers participants, organisers, volunteers, sponsors,
             judges and mentors.
           </p>
         </div>
@@ -31,12 +31,11 @@ export function Rules() {
           ))}
         </motion.ul>
         <p className="rules__foot">
-          <a className="link" href={MLH} target="_blank" rel="noreferrer">
-            <span>Read the MLH Code of Conduct</span>
+          <a className="link" href={CONDUCT}>
+            <span>Read the code of conduct</span>
             <Arrow />
-            <span className="sr">(opens in a new tab)</span>
           </a>
-          <span className="note">The incident contact and help desk location are announced with registration.</span>
+          <span className="note">To report a problem, write to Keshav Lath at aegis-cscyber@dayanandasagar.edu.</span>
         </p>
       </div>
     </section>

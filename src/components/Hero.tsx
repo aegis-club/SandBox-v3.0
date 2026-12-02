@@ -134,7 +134,7 @@ export function Hero() {
             </p>
             <div className="hero__side">
               <p className="lead">
-                A cybersecurity hackathon by Aegis, back for its third edition. Eight security territories, one
+                A cybersecurity hackathon by Aegis, back for its third edition. Eight or more security territories, one
                 campus, one night at Dayananda Sagar College of Engineering, Bengaluru.
               </p>
               <div className="hero__cta">
@@ -146,7 +146,7 @@ export function Hero() {
                   Explore territories
                 </a>
               </div>
-              <p className="note">Dates for 2027 are announced with registration.</p>
+              <p className="note">Dates are to be announced.</p>
             </div>
           </motion.div>
           <p className="edition" aria-hidden="true">

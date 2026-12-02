@@ -14,6 +14,10 @@
     {
       "source": "/logo-lab",
       "destination": "/logo-lab.html"
+    },
+    {
+      "source": "/code-of-conduct",
+      "destination": "/code-of-conduct.html"
     }
   ]
 }

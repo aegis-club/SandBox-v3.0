@@ -1,13 +1,16 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import App from "../../src/App";
-import { FAQ, NAV, ZONES } from "../../src/data";
+import { ClockProvider } from "../../src/components/Clock";
+import { LiveOps } from "../../src/components/LiveOps";
+import { EVENT_ANNOUNCED, FAQ, NAV, ZONES } from "../../src/data";
 
 /* These tests render the whole page and guard its structure: the section
    order, the landmarks, the headings, and the links between them. */
 
-const SECTION_ORDER = ["top", "experience", "territories", "journey", "live", "rules", "archive", "venue", "faq", "sponsors", "register"];
+// The live board is hidden until the event date is announced.
+const SECTION_ORDER = ["top", "experience", "territories", "journey", ...(EVENT_ANNOUNCED ? ["live"] : []), "rules", "archive", "venue", "faq", "sponsors", "register"];
 
 function renderApp() {
   return render(<App />);
@@ -142,7 +145,12 @@ describe("FAQ", () => {
 describe("live ops", () => {
   it("switches between the before, live, and after boards", async () => {
     const user = userEvent.setup();
-    renderApp();
+    // Rendered on its own: the page hides it until the date is announced.
+    render(
+      <ClockProvider>
+        <LiveOps />
+      </ClockProvider>,
+    );
     const group = screen.getByRole("group", { name: "Preview the live board" });
     await user.click(within(group).getByRole("button", { name: "Live" }));
     expect(await screen.findByText("Announcements")).toBeInTheDocument();
@@ -153,18 +161,20 @@ describe("live ops", () => {
   });
 });
 
-describe("palettes", () => {
-  it("applies the palette named in the URL", async () => {
-    window.history.replaceState(null, "", "/?palette=honey");
-    renderApp();
-    await act(async () => {});
-    expect(document.documentElement.dataset.palette).toBe("honey");
-  });
+// The palette picker is switched off (theme locked to Signal). Restore these with it.
+// describe("palettes", () => {
+//   it("applies the palette named in the URL", async () => {
+//     window.history.replaceState(null, "", "/?palette=honey");
+//     renderApp();
+//     await act(async () => {});
+//     expect(document.documentElement.dataset.palette).toBe("honey");
+//   });
+//
+//   it("falls back to signal for an unknown palette", async () => {
+//     window.history.replaceState(null, "", "/?palette=nope");
+//     renderApp();
+//     await act(async () => {});
+//     expect(document.documentElement.dataset.palette).toBe("signal");
+//   });
+// });
 
-  it("falls back to signal for an unknown palette", async () => {
-    window.history.replaceState(null, "", "/?palette=nope");
-    renderApp();
-    await act(async () => {});
-    expect(document.documentElement.dataset.palette).toBe("signal");
-  });
-});

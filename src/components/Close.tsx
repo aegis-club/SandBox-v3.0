@@ -1,6 +1,7 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { MLH, NAV } from "../data";
+import { CONDUCT, EMAIL, NAV } from "../data";
+import { SocialRow } from "./SocialIcon";
 import { Strip } from "./Strip";
 
 export function Close() {
@@ -37,16 +38,19 @@ export function Close() {
         <Strip tone="paper" cap="2027" row={1} sealed={!seen && !reduce} x={reduce ? undefined : right} />
       </div>
       <div className="wrap foot">
-        <p>© 2027 Aegis, Dayananda Sagar College of Engineering</p>
+        <div>
+          <SocialRow />
+          <p>Made with 💛 by Aegis</p>
+          <p>© Aegis, Department of Cyber Security, DSCE</p>
+        </div>
         <nav aria-label="Footer">
           {NAV.map((n) => (
             <a key={n.href} href={n.href}>
               {n.label}
             </a>
           ))}
-          <a href={MLH} target="_blank" rel="noreferrer">
-            Code of conduct<span className="sr"> (opens in a new tab)</span>
-          </a>
+          <a href={CONDUCT}>Code of conduct</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </nav>
       </div>
     </footer>
