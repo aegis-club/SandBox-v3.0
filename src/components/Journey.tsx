@@ -45,7 +45,7 @@ export function Journey() {
             </motion.div>
           ))}
         </div>
-        <p className="note">All 2027 dates are announced with registration.</p>
+        <p className="note">Dates are to be announced.</p>
       </div>
     </section>
   );

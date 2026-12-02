@@ -41,7 +41,7 @@ export function Territories() {
       <div className="wrap">
         <div className="head">
           <Title id="terr-title">Choose your territory.</Title>
-          <p className="lead">Eight zones are sealed for now. Select one for a hint.</p>
+          <p className="lead">Eight or more zones, sealed for now. Select one for a hint.</p>
         </div>
         <div className="zones">
           <div className="zones__map" role="tablist" aria-label="Territories" onKeyDown={onKey}>

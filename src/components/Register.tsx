@@ -22,7 +22,7 @@ export function Register() {
           <ol className="prep">
             <li>
               <a href="#territories">Pick a territory</a>
-              <span>Eight zones are sealed for now. They open one by one, so keep an eye on this page.</span>
+              <span>Eight or more zones are sealed for now. They open one by one, so keep an eye on this page.</span>
             </li>
             <li>
               <b>Find your people</b>

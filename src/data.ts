@@ -2,8 +2,14 @@ export const TBA = "To be announced";
 
 export const EMAIL = "aegis-cscyber@dayanandasagar.edu";
 export const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/dsce_cscy/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/aegis-cs-cyber-dsce/" },
+  { label: "Instagram", icon: "instagram", handle: "@dsce_cscy", href: "https://www.instagram.com/dsce_cscy/" },
+  { label: "LinkedIn", icon: "linkedin", handle: "Aegis CS Cyber, DSCE", href: "https://www.linkedin.com/company/aegis-cs-cyber-dsce/" },
+] as const;
+
+/* Who to call about SandBox, shown with the venue. */
+export const CONTACTS = [
+  { name: "Keshav Lath", role: "Lead", phone: "+91 91536 23331", tel: "+919153623331" },
+  { name: "Devansh Pateriya", role: "Co-lead", phone: "+91 72619 21863", tel: "+917261921863" },
 ];
 
 /* Flip to true once the date and start time are final: it brings back the
@@ -29,7 +35,7 @@ export const LOOP = [
 
 export const PILLARS = [
   { name: "Collaborate", text: "Bring a crew of two to four. Every seat in the sandbox belongs to a team." },
-  { name: "Explore", text: "Eight security territories are sealed for now. They open soon, one by one." },
+  { name: "Explore", text: "Eight or more security territories are sealed for now. They open soon, one by one." },
   { name: "Create", text: "Ship a working prototype in 24 hours, then present it to mentors and judges." },
 ];
 
@@ -92,10 +98,11 @@ export const FAQ: { q: string; a: string | null }[] = [
   { q: "What is the team size?", a: "Two to four members." },
   { q: "Can I participate without a team?", a: "No lone wolves. Bring a duo, a trio or a full crew of four." },
   { q: "Is there a registration fee?", a: "Yes: ₹0. We tried charging, but our payment system failed its own threat model. So it is free." },
-  { q: "Are food, stay and Wi-Fi provided?", a: "All on the house, courtesy of Aegis. Carry a mobile hotspot as a backup, just in case." },
+  { q: "Are food, stay and Wi-Fi provided?", a: "All on the house during the 24 hours, courtesy of Aegis. Carry a mobile hotspot as a backup, just in case." },
+  { q: "What does stay include?", a: "Stay means a place to work and rest during the 24 hours of the hackathon: the hack room, the venue building, and rest rooms for overnight sleep, subject to availability. It does not mean a private room for each team. Before and after those 24 hours, teams arrange their own food and lodging; Aegis is not responsible for them." },
   { q: "Is the hackathon in person?", a: "Yes. SandBox runs on campus at Dayananda Sagar College of Engineering, Bengaluru. The exact venue on campus is to be announced." },
+  { q: "How many tracks are there?", a: "Around eight. The final number can change as track sponsors join and new tracks open." },
   { q: "What should I bring?", a: "Bring a laptop, its charger and your college or company ID. Pack anything else you need for 24 hours on campus." },
-  { q: "What does Open Innovation mean?", a: "A cybersecurity project that fits no other track. Projects that are not about security are not considered." },
   { q: "Is there a code of conduct?", a: "Yes. Every participant agrees to it when they register. It keeps the sandbox respectful, safe and fair for everyone." },
   { q: "How do I report an incident?", a: "Tell an organiser on the floor, or write to Keshav Lath at aegis-cscyber@dayanandasagar.edu. Every report stays confidential." },
 ];
@@ -183,7 +190,7 @@ export const EDITIONS: { n: string; name: string; year: string; line: string; st
     stats: [
       { k: "Applied", v: "1,190+" },
       { k: "Selected", v: "70+" },
-      { k: "Prize pool", v: "₹95K+" },
+      { k: "Prize pool", v: "₹50K+" },
     ],
     frames: [
       v2site("v1769334592/13/part_2/img_5045.webp", "Full house", "A packed auditorium listening to a speaker at the podium", 3, 4),
