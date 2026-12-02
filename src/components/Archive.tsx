@@ -25,15 +25,21 @@ function Film({ frames, edition, dir }: { frames: Frame[]; edition: string; dir:
     let visible = false;
     // The strip holds two copies of the frames, so it can wrap without a jump.
     const half = () => el.scrollWidth / 2;
-    if (dir === -1) el.scrollLeft = half();
+    // The strip's position is kept here, not read back from scrollLeft: browsers
+    // round scrollLeft, which can swallow the sub-pixel steps of a slow drift
+    // (most often when drifting backwards).
+    let pos = dir === -1 ? half() : 0;
+    el.scrollLeft = pos;
     const tick = (t: number) => {
       const dt = last ? Math.min(64, t - last) : 0;
       last = t;
-      if (visible && !hovering && performance.now() > pausedUntil) {
-        let x = el.scrollLeft + (dir * SPEED * dt) / 1000;
-        if (x >= half()) x -= half();
-        if (x <= 0) x += half();
-        el.scrollLeft = x;
+      if (visible && !hovering && performance.now() > pausedUntil && half() > 0) {
+        // Pick up wherever the visitor left the strip.
+        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+        pos += (dir * SPEED * dt) / 1000;
+        if (pos >= half()) pos -= half();
+        if (pos <= 0) pos += half();
+        el.scrollLeft = pos;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -114,7 +120,7 @@ function Film({ frames, edition, dir }: { frames: Frame[]; edition: string; dir:
     ));
 
   return (
-    <div className="film" ref={ref} role="region" aria-label={`${edition} photos, scroll sideways`} tabIndex={0} data-lenis-prevent>
+    <div className="film" ref={ref} role="region" aria-label={`${edition} photos, scroll sideways`} tabIndex={0}>
       <ol className="film__run">
         {strip(0)}
         {!reduce && strip(1)}
