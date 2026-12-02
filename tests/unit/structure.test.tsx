@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import App from "../../src/App";
@@ -161,18 +161,20 @@ describe("live ops", () => {
   });
 });
 
-describe("palettes", () => {
-  it("applies the palette named in the URL", async () => {
-    window.history.replaceState(null, "", "/?palette=honey");
-    renderApp();
-    await act(async () => {});
-    expect(document.documentElement.dataset.palette).toBe("honey");
-  });
+// The palette picker is switched off (theme locked to Signal). Restore these with it.
+// describe("palettes", () => {
+//   it("applies the palette named in the URL", async () => {
+//     window.history.replaceState(null, "", "/?palette=honey");
+//     renderApp();
+//     await act(async () => {});
+//     expect(document.documentElement.dataset.palette).toBe("honey");
+//   });
+//
+//   it("falls back to signal for an unknown palette", async () => {
+//     window.history.replaceState(null, "", "/?palette=nope");
+//     renderApp();
+//     await act(async () => {});
+//     expect(document.documentElement.dataset.palette).toBe("signal");
+//   });
+// });
 
-  it("falls back to signal for an unknown palette", async () => {
-    window.history.replaceState(null, "", "/?palette=nope");
-    renderApp();
-    await act(async () => {});
-    expect(document.documentElement.dataset.palette).toBe("signal");
-  });
-});

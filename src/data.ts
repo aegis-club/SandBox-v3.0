@@ -124,6 +124,8 @@ export const TAPE = [
 ];
 
 export const MLH = "https://mlh.io/code-of-conduct";
+/* SandBox's own code of conduct, based on MLH's (public/code-of-conduct.html). */
+export const CONDUCT = "/code-of-conduct.html";
 export const PLACE = "Dayananda Sagar College of Engineering, Bengaluru";
 export const GMAP_EMBED = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(PLACE).replace(/%20/g, "+")}!6i16`;
 export const GMAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`;

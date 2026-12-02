@@ -1,4 +1,4 @@
-import { MLH } from "../data";
+import { CONDUCT } from "../data";
 import { Arrow } from "./Hero";
 import { StripTitle } from "./Strip";
 
@@ -29,10 +29,8 @@ export function Register() {
               <span>Teams of two to four. Start lining up your crew now.</span>
             </li>
             <li>
-              <a href={MLH} target="_blank" rel="noreferrer">
-                Read the code of conduct<span className="sr"> (opens in a new tab)</span>
-              </a>
-              <span>Every entrant agrees to the MLH Code of Conduct.</span>
+              <a href={CONDUCT}>Read the code of conduct</a>
+              <span>Every entrant agrees to it. It is based on the MLH Code of Conduct.</span>
             </li>
           </ol>
           <a className="btn btn--ink" href="#territories">

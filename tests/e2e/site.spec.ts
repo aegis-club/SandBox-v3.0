@@ -144,17 +144,19 @@ test.describe("reduced motion", () => {
   });
 });
 
-test.describe("palettes", () => {
-  for (const palette of ["signal", "honey", "cobalt"]) {
-    test(`renders the ${palette} palette`, async ({ page }) => {
-      const errors = watchErrors(page);
-      await page.goto(`/?palette=${palette}`);
-      await expect(page.locator("html")).toHaveAttribute("data-palette", palette);
-      expect(await overflowX(page)).toBeLessThanOrEqual(0);
-      expect(errors).toEqual([]);
-    });
-  }
-});
+// The palette picker is switched off (theme locked to Signal). Restore these with it.
+// test.describe("palettes", () => {
+//   for (const palette of ["signal", "honey", "cobalt"]) {
+//     test(`renders the ${palette} palette`, async ({ page }) => {
+//       const errors = watchErrors(page);
+//       await page.goto(`/?palette=${palette}`);
+//       await expect(page.locator("html")).toHaveAttribute("data-palette", palette);
+//       expect(await overflowX(page)).toBeLessThanOrEqual(0);
+//       expect(errors).toEqual([]);
+//     });
+//   }
+// });
+
 
 test.describe("other pages and files", () => {
   test("serves the logo lab", async ({ page }) => {
