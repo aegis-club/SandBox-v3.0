@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { goTo } from "../scroll";
 import { EVENT_ANNOUNCED, NAV } from "../data";
 import { hplus, START, useClock } from "./Clock";
 import { Mark } from "./Mark";
@@ -10,8 +11,16 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { now, stage } = useClock();
 
+  const pending = useRef<string | null>(null);
+
   useEffect(() => {
     document.documentElement.classList.toggle("is-locked", open);
+    // A menu link closes the menu first, then scrolls once the page is unlocked.
+    if (!open && pending.current) {
+      const hash = pending.current;
+      pending.current = null;
+      requestAnimationFrame(() => goTo(hash));
+    }
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -75,7 +84,12 @@ export function Header() {
                 <motion.a
                   key={n.href}
                   href={n.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    pending.current = n.href;
+                    setOpen(false);
+                  }}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.12 + i * 0.05, duration: 0.5, ease: EASE }}
