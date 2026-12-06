@@ -1,0 +1,9 @@
+# Event sites want to be found, including by AI assistants that answer
+# "cybersecurity hackathons in Bengaluru". Everything is allowed.
+User-agent: *
+Allow: /
+
+# /logo-lab is an internal design page. It sends noindex itself, so it is not
+# disallowed here: crawlers must be able to read that noindex.
+
+Sitemap: https://sandbox.aegisclub.site/sitemap.xml

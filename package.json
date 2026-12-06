@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && npm run build:site",
     "preview": "vite preview",
     "deploy:manual": "vercel deploy --prod --yes",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
@@ -13,9 +13,10 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "budget": "node scripts/check-budget.mjs",
-    "ci": "npm run typecheck && npm run test:unit && vite build && npm run budget && npm run test:e2e",
+    "ci": "npm run typecheck && npm run test:unit && npm run build:site && npm run budget && npm run test:e2e",
     "vercel-build": "npm run test:unit && npm run build",
-    "integrity": "node scripts/pr-integrity.mjs"
+    "integrity": "node scripts/pr-integrity.mjs",
+    "build:site": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

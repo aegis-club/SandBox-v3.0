@@ -6,3 +6,4 @@ PRODUCT.md
 dist
 node_modules
 README.md
+dist-ssr

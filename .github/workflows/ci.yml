@@ -68,8 +68,8 @@ jobs:
       - name: Unit and structure tests
         run: npm run test:unit
 
-      - name: Production build
-        run: npx vite build
+      - name: Production build, prerendered like Vercel's
+        run: npm run build:site
 
       - name: Size budget
         run: npm run budget

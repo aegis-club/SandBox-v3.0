@@ -46,7 +46,7 @@ test.describe("home page", () => {
   test("loads with no errors, failed requests, or sideways scroll", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/");
-    await expect(page.locator("#hero-title")).toHaveText("SandBox v3.0");
+    await expect(page.locator("#hero-title")).toHaveText("SandBox v3.0: a 24-hour cybersecurity hackathon in Bengaluru");
     expect(await overflowX(page)).toBeLessThanOrEqual(0);
     await scrollThrough(page);
     expect(await overflowX(page)).toBeLessThanOrEqual(0);
@@ -176,10 +176,29 @@ test.describe("other pages and files", () => {
     await expect(page.getByText("Limited Use requirements")).toBeVisible();
   });
 
-  test("serves the favicon and the share image", async ({ request }) => {
-    for (const path of ["/favicon.svg", "/og.png"]) {
+  test("serves the favicon, the share image, and the files crawlers read", async ({ request }) => {
+    for (const path of ["/favicon.svg", "/og.png", "/robots.txt", "/sitemap.xml", "/llms.txt"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
     }
+  });
+});
+
+/* Crawlers, link previews and AI fetchers read the HTML without running
+   JavaScript, so the build prerenders the page (scripts/prerender.mjs). */
+test.describe("search engines and link previews", () => {
+  test("get the whole page as HTML, before any JavaScript runs", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    expect(html).toContain('<h1 id="hero-title" class="sr">SandBox v3.0: a 24-hour cybersecurity hackathon in Bengaluru</h1>');
+    for (const text of ["24 hours to break things", "Know before you enter", "Dayananda Sagar College of Engineering"]) expect(html, text).toContain(text);
+    expect(html).toContain('<link rel="canonical" href="https://sandbox.aegisclub.site/" />');
+  });
+
+  test("see the same page after hydration, with no hydration errors", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/");
+    await expect(page.locator("#hero-title")).toHaveText("SandBox v3.0: a 24-hour cybersecurity hackathon in Bengaluru");
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
   });
 });

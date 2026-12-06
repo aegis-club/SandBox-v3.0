@@ -3,15 +3,137 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>SandBox v3.0, a 24-hour cybersecurity hackathon by Aegis</title>
-    <meta name="description" content="SandBox v3.0 is a 24-hour cybersecurity hackathon by Aegis at Dayananda Sagar College of Engineering, Bengaluru, in 2027." />
+    <title>SandBox v3.0 · 24-hour cybersecurity hackathon, Bengaluru</title>
+    <meta name="description" content="A free 24-hour cybersecurity hackathon by Aegis at DSCE, Bengaluru. Teams of 2–4 build a prototype, then break it. Third edition, 2027. Dates soon." />
+    <!-- One address for this page: sandbox-v3.vercel.app and /index.html point here. -->
+    <link rel="canonical" href="https://sandbox.aegisclub.site/" />
     <meta name="theme-color" content="#ffd400" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SandBox v3.0" />
+    <meta property="og:url" content="https://sandbox.aegisclub.site/" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="SandBox v3.0, a 24-hour cybersecurity hackathon by Aegis" />
-    <meta property="og:description" content="24 hours to break things and build them back safer. Eight security territories at DSCE, Bengaluru, in 2027." />
-    <meta property="og:image" content="https://sandbox-v3.vercel.app/og.png" />
+    <meta property="og:description" content="24 hours to break things and build them back safer. Eight or more security territories at DSCE, Bengaluru, in 2027." />
+    <meta property="og:image" content="https://sandbox.aegisclub.site/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SandBox v3.0: stacked SANDBOX wordmarks on yellow above the line 24 hours to break things and build them back safer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SandBox v3.0, a 24-hour cybersecurity hackathon by Aegis" />
+    <meta name="twitter:description" content="24 hours to break things and build them back safer. DSCE, Bengaluru, 2027." />
+    <meta name="twitter:image" content="https://sandbox.aegisclub.site/og.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Structured data: who runs SandBox, the site, and the series of editions. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sandbox.aegisclub.site/#aegis",
+            "name": "Aegis",
+            "alternateName": "Aegis CS Cyber, DSCE",
+            "description": "Aegis is the CS (Cyber Security) club of Dayananda Sagar College of Engineering, Bengaluru, and the organiser of the SandBox cybersecurity hackathon.",
+            "email": "aegis-cscyber@dayanandasagar.edu",
+            "sameAs": [
+              "https://www.instagram.com/dsce_cscy/",
+              "https://www.linkedin.com/company/aegis-cs-cyber-dsce/"
+            ],
+            "parentOrganization": {
+              "@type": "CollegeOrUniversity",
+              "name": "Dayananda Sagar College of Engineering",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bengaluru",
+                "addressRegion": "Karnataka",
+                "addressCountry": "IN"
+              }
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sandbox.aegisclub.site/#website",
+            "url": "https://sandbox.aegisclub.site/",
+            "name": "SandBox v3.0",
+            "alternateName": [
+              "SandBox",
+              "SandBox hackathon",
+              "Aegis SandBox"
+            ],
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://sandbox.aegisclub.site/#aegis"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EventSeries",
+        "@id": "https://sandbox.aegisclub.site/#series",
+        "name": "SandBox cybersecurity hackathon",
+        "description": "A free, 24-hour, in-person cybersecurity hackathon by Aegis at Dayananda Sagar College of Engineering, Bengaluru. Teams of two to four build a prototype, then attack their own build.",
+        "url": "https://sandbox.aegisclub.site/",
+        "organizer": {
+          "@id": "https://sandbox.aegisclub.site/#aegis"
+        },
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Dayananda Sagar College of Engineering",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bengaluru",
+            "addressRegion": "Karnataka",
+            "addressCountry": "IN"
+          }
+        },
+        "subEvent": [
+          {
+            "@type": "Event",
+            "name": "SandBox v1.0",
+            "startDate": "2025-03",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "location": {
+              "@type": "Place",
+              "name": "Dayananda Sagar College of Engineering",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bengaluru",
+                "addressRegion": "Karnataka",
+                "addressCountry": "IN"
+              }
+            },
+            "organizer": {
+              "@id": "https://sandbox.aegisclub.site/#aegis"
+            }
+          },
+          {
+            "@type": "Event",
+            "name": "SandBox v2.0",
+            "startDate": "2026-03",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "location": {
+              "@type": "Place",
+              "name": "Dayananda Sagar College of Engineering",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bengaluru",
+                "addressRegion": "Karnataka",
+                "addressCountry": "IN"
+              }
+            },
+            "organizer": {
+              "@id": "https://sandbox.aegisclub.site/#aegis"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

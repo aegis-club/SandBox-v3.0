@@ -101,7 +101,7 @@ export const FAQ: { q: string; a: string | null }[] = [
   { q: "Are food, stay and Wi-Fi provided?", a: "All on the house during the 24 hours, courtesy of Aegis. Carry a mobile hotspot as a backup, just in case." },
   { q: "What does stay include?", a: "Stay means a place to work and rest during the 24 hours of the hackathon: the hack room, the venue building, and rest rooms for overnight sleep, subject to availability. It does not mean a private room for each team. Before and after those 24 hours, teams arrange their own food and lodging; Aegis is not responsible for them." },
   { q: "Is the hackathon in person?", a: "Yes. SandBox runs on campus at Dayananda Sagar College of Engineering, Bengaluru. The exact venue on campus is to be announced." },
-  { q: "How many tracks are there?", a: "Around eight. The final number can change as track sponsors join and new tracks open." },
+  { q: "How many tracks are there?", a: "Eight or more. The final number can change as track sponsors join and new tracks open." },
   { q: "What should I bring?", a: "Bring a laptop, its charger and your college or company ID. Pack anything else you need for 24 hours on campus." },
   { q: "Is there a code of conduct?", a: "Yes. Every participant agrees to it when they register. It keeps the sandbox respectful, safe and fair for everyone." },
   { q: "How do I report an incident?", a: "Tell an organiser on the floor, or write to Keshav Lath at aegis-cscyber@dayanandasagar.edu. Every report stays confidential." },
@@ -132,7 +132,7 @@ export const TAPE = [
 
 export const MLH = "https://mlh.io/code-of-conduct";
 /* SandBox's own code of conduct, based on MLH's (public/code-of-conduct.html). */
-export const CONDUCT = "/code-of-conduct.html";
+export const CONDUCT = "/code-of-conduct";
 export const PLACE = "Dayananda Sagar College of Engineering, Bengaluru";
 export const GMAP_EMBED = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(PLACE).replace(/%20/g, "+")}!6i16`;
 export const GMAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`;
