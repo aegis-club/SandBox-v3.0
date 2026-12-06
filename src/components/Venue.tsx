@@ -12,7 +12,7 @@ export function Venue() {
             Your destination.
           </Title>
           <p className="venue__name">Dayananda Sagar College of Engineering</p>
-          <p className="lead">Kumaraswamy Layout, Bengaluru, Karnataka</p>
+          <p className="lead">Kumaraswamy Layout, Bengaluru (Bangalore), Karnataka</p>
           <ul className="venue__contacts" aria-label="Contacts">
             {CONTACTS.map((c) => (
               <li key={c.tel}>

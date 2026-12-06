@@ -121,7 +121,7 @@ export function Hero() {
       <div className="hero__pin" ref={pin}>
         <div className="hero__field grid-field">
           <h1 id="hero-title" className="sr">
-            SandBox v3.0
+            SandBox v3.0: a 24-hour cybersecurity hackathon in Bengaluru
           </h1>
           <div className="strips">
             {ROWS.map((r, i) => (
@@ -134,7 +134,7 @@ export function Hero() {
             </p>
             <div className="hero__side">
               <p className="lead">
-                A cybersecurity hackathon by Aegis, back for its third edition. Eight or more security territories, one
+                A free, national-level cybersecurity hackathon by Aegis, back for its third edition. Eight or more security territories, one
                 campus, one night at Dayananda Sagar College of Engineering, Bengaluru.
               </p>
               <div className="hero__cta">

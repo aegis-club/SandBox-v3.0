@@ -1,0 +1,18 @@
+# SandBox v3.0
+
+> SandBox v3.0 is a free, 24-hour, in-person cybersecurity hackathon by Aegis, the CS (Cyber Security) club of Dayananda Sagar College of Engineering (DSCE), Bengaluru, India. It is the third edition, planned for 2027. Dates are to be announced.
+
+Teams of two to four build a working prototype, then attack their own build ("Build / Break / Experiment / Repeat") across eight or more security tracks called territories. Entry is free. Food, a place to rest and Wi-Fi are provided during the 24 hours. Undergraduate, postgraduate and doctoral students and working professionals can apply. Teams are selected on their proposals. The event follows a code of conduct based on the MLH Code of Conduct.
+
+Past editions: SandBox v1.0 (March 2025): 1,190+ applied, 70+ selected, ₹50K+ prize pool. SandBox v2.0 (March 2026): 1,540+ applied, 80+ selected, ₹65K+ prize pool.
+
+## Pages
+
+- [SandBox v3.0 home](https://sandbox.aegisclub.site/): event overview, territories, journey, archive, venue, FAQ, sponsorship tiers
+- [Code of conduct](https://sandbox.aegisclub.site/code-of-conduct): rules every participant agrees to
+
+## Contact
+
+- [Email the organisers](mailto:aegis-cscyber@dayanandasagar.edu)
+- [Aegis on Instagram](https://www.instagram.com/dsce_cscy/)
+- [Aegis on LinkedIn](https://www.linkedin.com/company/aegis-cs-cyber-dsce/)

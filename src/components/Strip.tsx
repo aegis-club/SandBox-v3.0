@@ -7,10 +7,13 @@ type Tone = "ink" | "paper" | "yellow";
 /* Phones draw three wordmarks per row instead of six. This halves the SVG work. */
 const PHONE = "(max-width: 40rem)";
 function usePhone() {
-  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  // False on the server and on the first browser render, so the prerendered
+  // HTML and the first render match; the effect then reads the real width.
+  const [phone, setPhone] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(PHONE);
     const on = () => setPhone(mq.matches);
+    on();
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
