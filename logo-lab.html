@@ -25,6 +25,13 @@
       .lab-dl button:active { transform: scale(0.97); }
       .lab-dl button:disabled { cursor: progress; opacity: 0.6; }
       .lab-dl__icon { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+      .lab-event { --fg: var(--ink); --bg: var(--paper); display: grid; gap: 0.75rem; align-content: start; max-width: 60rem; margin: 0.5rem 0 0; }
+      .lab-event__art { border: 2px solid var(--ink); }
+      .lab-event__art svg { display: block; width: 100%; height: auto; }
+      .lab-event__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; color: var(--on-paper-2); }
+      .lab-event__cap strong { display: block; color: var(--ink); font-weight: 800; font-stretch: 118%; text-transform: uppercase; }
+      .lab-bg { --fg: var(--ink); --bg: var(--paper); margin: 0; display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.5rem; }
+      .lab-bg__art { width: min(100%, calc(300px + 4px)); }
       @media (hover: hover) {
         .lab-dl button:hover::before { transform: scaleX(1); }
         .lab-dl button:hover { color: var(--bg); }

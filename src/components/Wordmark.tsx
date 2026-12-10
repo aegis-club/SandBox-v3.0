@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 type Carve = { d: string; o: string };
 type Glyph = { ch: string; w: number; carves: Carve[] };
 
-const GLYPHS: Glyph[] = [
+export const GLYPHS: Glyph[] = [
   {
     ch: "S",
     w: 78,
@@ -73,7 +73,7 @@ const GLYPHS: Glyph[] = [
   },
 ];
 
-const GAP = 6;
+export const GAP = 6;
 export const WORDMARK_W = GLYPHS.reduce((a, g) => a + g.w, 0) + GAP * (GLYPHS.length - 1);
 
 type Props = { className?: string; title?: string; delay?: number };
