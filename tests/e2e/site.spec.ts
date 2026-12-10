@@ -15,6 +15,12 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/_vercel/**", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
 });
 
+async function streamBytes(stream: NodeJS.ReadableStream) {
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+
 function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
@@ -166,6 +172,31 @@ test.describe("other pages and files", () => {
     const errors = watchErrors(page);
     await page.goto("/logo-lab.html");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("SandBox logo lab");
+    expect(errors).toEqual([]);
+  });
+
+  test("downloads every logo lab mark as SVG and PNG", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/logo-lab.html");
+    const svgButtons = page.getByRole("button", { name: /as SVG$/ });
+    const pngButtons = page.getByRole("button", { name: /px PNG$/ });
+    // Every mark on all three grounds.
+    const marks = await page.locator(".lab-row").count();
+    await expect(svgButtons).toHaveCount(marks * 3);
+    await expect(pngButtons).toHaveCount(marks * 3);
+
+    const [svg] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download 1 · Breach on ink as SVG" }).click()]);
+    expect(svg.suggestedFilename()).toBe("sandbox-breach-ink.svg");
+    const svgText = (await streamBytes(await svg.createReadStream())).toString("utf8");
+    expect(svgText).toMatch(/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
+    expect(svgText).toContain('width="1024"');
+
+    const [png] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download 1 · Breach on ink as a 1024 px PNG" }).click()]);
+    expect(png.suggestedFilename()).toBe("sandbox-breach-ink.png");
+    const bytes = await streamBytes(await png.createReadStream());
+    expect(bytes.subarray(1, 4).toString("latin1")).toBe("PNG");
+    // The PNG header stores the width and height at bytes 16 and 20.
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1024, 1024]);
     expect(errors).toEqual([]);
   });
 
