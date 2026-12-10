@@ -178,8 +178,8 @@ test.describe("other pages and files", () => {
   test("downloads every logo lab mark as SVG and PNG", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/logo-lab.html");
-    const svgButtons = page.getByRole("button", { name: /as SVG$/ });
-    const pngButtons = page.getByRole("button", { name: /px PNG$/ });
+    const svgButtons = page.getByRole("button", { name: /(yellow|ink|paper) as SVG$/ });
+    const pngButtons = page.getByRole("button", { name: /(yellow|ink|paper) as a 1024 px PNG$/ });
     // Every mark on all three grounds.
     const marks = await page.locator(".lab-row").count();
     await expect(svgButtons).toHaveCount(marks * 3);
@@ -197,6 +197,43 @@ test.describe("other pages and files", () => {
     expect(bytes.subarray(1, 4).toString("latin1")).toBe("PNG");
     // The PNG header stores the width and height at bytes 16 and 20.
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1024, 1024]);
+    expect(errors).toEqual([]);
+  });
+
+  test("downloads the event splash at every listing size, and the square event background", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/logo-lab.html");
+    const marks = await page.locator(".lab-row").count();
+    await expect(page.getByRole("button", { name: /event splash as SVG$/ })).toHaveCount(marks);
+    await expect(page.getByRole("button", { name: /event splash as PNG 2560 × 1440 px$/ })).toHaveCount(marks);
+
+    const download = async (name: string) => {
+      const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name, exact: true }).click()]);
+      return { name: file.suggestedFilename(), bytes: await streamBytes(await file.createReadStream()) };
+    };
+    const pngSize = (bytes: Buffer) => [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+
+    for (const [w, h] of [
+      [2560, 1440],
+      [1920, 1080],
+      [1280, 720],
+    ]) {
+      const png = await download(`Download 1 · Breach event splash as PNG ${w} × ${h} px`);
+      expect(png.name).toBe(`sandbox-breach-event-splash-${w}x${h}.png`);
+      expect(pngSize(png.bytes)).toEqual([w, h]);
+    }
+
+    // The SVG carries its font, so its text looks the same on any computer.
+    const svg = await download("Download 1 · Breach event splash as SVG");
+    expect(svg.name).toBe("sandbox-breach-event-splash.svg");
+    const text = svg.bytes.toString("utf8");
+    expect(text).toContain('viewBox="0 0 1920 1080"');
+    expect(text).toContain('@font-face{font-family:"Archivo Variable";src:url(data:font/woff2;base64,');
+    expect(text).toContain("THEM BACK SAFER.");
+
+    const bg = await download("Download the event background as a 300 px PNG");
+    expect(bg.name).toBe("sandbox-event-background.png");
+    expect(pngSize(bg.bytes)).toEqual([300, 300]);
     expect(errors).toEqual([]);
   });
 
