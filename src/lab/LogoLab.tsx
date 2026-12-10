@@ -1,10 +1,11 @@
-import { StrictMode } from "react";
+import { StrictMode, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/martian-mono/wght.css";
 import "../styles.css";
 import { Wordmark } from "../components/Wordmark";
-import { MARKS, MarkSvg } from "./marks";
+import { MARKS, MarkSvg, type Mark } from "./marks";
+import { FILE_SIZE, fileName, pngFile, save, svgFile } from "./download";
 
 const Y = "#ffd400";
 const INK = "#14120b";
@@ -29,6 +30,63 @@ function Lockup({ id, ground }: { id: string; ground: (typeof GROUNDS)[number] }
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg className="lab-dl__icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M7.5 1h1v9.1l3.8-3.8.7.7L8 12 3 7l.7-.7 3.8 3.8zM2 14h12v1H2z" />
+    </svg>
+  );
+}
+
+/* One mark on one ground, with downloads of the 120 px mark drawn here. */
+function Ground({ mark, ground }: { mark: Mark; ground: (typeof GROUNDS)[number] }) {
+  const art = useRef<HTMLDivElement>(null);
+  const [png, setPng] = useState<"idle" | "busy" | "failed">("idle");
+  const what = `${mark.name} ${ground.name.toLowerCase()}`;
+  const file = () => svgFile(art.current!.querySelector("svg")!);
+
+  const downloadSvg = () => save(new Blob([file()], { type: "image/svg+xml" }), fileName(mark.id, ground.name, "svg"));
+  const downloadPng = async () => {
+    setPng("busy");
+    try {
+      save(await pngFile(file()), fileName(mark.id, ground.name, "png"));
+      setPng("idle");
+    } catch {
+      setPng("failed");
+    }
+  };
+
+  return (
+    <div className="lab-ground" style={{ background: ground.bg, color: ground.fg, ["--fg" as string]: ground.fg, ["--bg" as string]: ground.bg }}>
+      <div className="lab-ground__art" ref={art}>
+        <MarkSvg mark={mark} fg={ground.fg} bg={ground.bg} size={120} title={`${mark.name}, ${ground.name.toLowerCase()}`} />
+        <div className="lab-sizes">
+          <MarkSvg mark={mark} fg={ground.fg} bg={ground.bg} size={48} />
+          <MarkSvg mark={mark} fg={ground.fg} bg={ground.bg} size={24} />
+          <MarkSvg mark={mark} fg={ground.fg} bg={ground.bg} size={16} />
+        </div>
+      </div>
+      <span className="lab-ground__name">{ground.name}</span>
+      <div className="lab-dl">
+        <button type="button" onClick={downloadSvg} aria-label={`Download ${what} as SVG`}>
+          <DownloadIcon />
+          SVG
+        </button>
+        <button
+          type="button"
+          onClick={downloadPng}
+          disabled={png === "busy"}
+          aria-busy={png === "busy"}
+          aria-label={png === "failed" ? `PNG download failed. Retry: download ${what} as a ${FILE_SIZE} px PNG` : `Download ${what} as a ${FILE_SIZE} px PNG`}
+        >
+          <DownloadIcon />
+          {png === "failed" ? "Retry PNG" : "PNG"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 const GROUPS = [
   { id: "letters", title: "Letter marks", text: "Letters carved from boxes, in the wordmark's grammar." },
   { id: "symbols", title: "Symbols", text: "Pictures, not letters. Each uses the same parts: square boxes, carves, ink on yellow." },
@@ -40,6 +98,7 @@ function Lab() {
       <header className="lab-head">
         <h1>SandBox logo lab</h1>
         <p>Each row shows a mark at favicon, header and poster sizes, on the three grounds, and as a header lockup with the carved wordmark.</p>
+        <p>Download any mark on any ground as an SVG, or as a {FILE_SIZE} px PNG.</p>
       </header>
       {GROUPS.map((g) => (
         <div key={g.id} className="lab-group">
@@ -53,15 +112,7 @@ function Lab() {
           </div>
           <div className="lab-grounds">
             {GROUNDS.map((g) => (
-              <div key={g.name} className="lab-ground" style={{ background: g.bg }}>
-                <MarkSvg mark={m} fg={g.fg} bg={g.bg} size={120} title={`${m.name}, ${g.name.toLowerCase()}`} />
-                <div className="lab-sizes">
-                  <MarkSvg mark={m} fg={g.fg} bg={g.bg} size={48} />
-                  <MarkSvg mark={m} fg={g.fg} bg={g.bg} size={24} />
-                  <MarkSvg mark={m} fg={g.fg} bg={g.bg} size={16} />
-                </div>
-                <span className="lab-ground__name" style={{ color: g.fg }}>{g.name}</span>
-              </div>
+              <Ground key={g.name} mark={m} ground={g} />
             ))}
           </div>
           <div className="lab-tab" aria-hidden="true">

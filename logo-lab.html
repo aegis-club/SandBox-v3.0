@@ -16,7 +16,19 @@
       .lab-row h3 { font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 1.5rem; }
       .lab-row p { color: var(--on-paper-2); max-width: 40em; }
       .lab-grounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
-      .lab-ground { position: relative; display: flex; align-items: end; gap: 1.25rem; padding: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
+      .lab-ground { position: relative; display: grid; gap: 1.1rem; padding: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
+      .lab-ground__art { display: flex; align-items: end; gap: 1.25rem; }
+      .lab-ground :focus-visible { outline-color: var(--fg); }
+      .lab-dl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .lab-dl button { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.9rem; font-weight: 700; font-stretch: 112%; font-size: 0.875rem; box-shadow: inset 0 0 0 2px var(--fg); touch-action: manipulation; transition: color 0.35s var(--out); }
+      .lab-dl button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--out); }
+      .lab-dl button:active { transform: scale(0.97); }
+      .lab-dl button:disabled { cursor: progress; opacity: 0.6; }
+      .lab-dl__icon { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+      @media (hover: hover) {
+        .lab-dl button:hover::before { transform: scaleX(1); }
+        .lab-dl button:hover { color: var(--bg); }
+      }
       .lab-sizes { display: flex; align-items: end; gap: 0.9rem; }
       .lab-ground__name { position: absolute; top: 0.6rem; right: 0.75rem; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
       .lab-tab { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; padding: 0.45rem 0.8rem; background: #e8e6df; border-radius: 8px 8px 0 0; font: 0.75rem system-ui, sans-serif; color: #333; }
